@@ -349,7 +349,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440},&quot;marqueeSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.3,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;magnetOn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
 class Component extends DCLogic {
-  state = { scrollY: 0, vh: 800, mx: 0, my: 0, magnetOn: false, cards: [], revealTop: 99999, revealH: 1, blogPosts: [], blogLoading: true, blogError: false };
+  state = { scrollY: 0, vh: 800, mx: 0, my: 0, magnetOn: false, cards: [], cardHeights: [], revealTop: 99999, revealH: 1, blogPosts: [], blogLoading: true, blogError: false };
 
   componentDidMount() {
     this.measure();
@@ -379,11 +379,16 @@ class Component extends DCLogic {
     window.addEventListener("scroll", this.onScroll, { passive: true });
     window.addEventListener("resize", this.onResize);
     window.addEventListener("mousemove", this.onMove, { passive: true });
+    if (typeof ResizeObserver !== "undefined") {
+      this.cardObserver = new ResizeObserver(this.onResize);
+      this.root().querySelectorAll("[data-card]").forEach(el => this.cardObserver.observe(el));
+    }
     setTimeout(() => this.measure(), 400);
   }
 
   componentWillUnmount() {
     this.blogAbort?.abort();
+    this.cardObserver?.disconnect();
     window.removeEventListener("scroll", this.onScroll);
     window.removeEventListener("resize", this.onResize);
     window.removeEventListener("mousemove", this.onMove);
@@ -396,17 +401,22 @@ class Component extends DCLogic {
     const r = this.root();
     const mq = r.querySelector("[data-marquee]");
     const rev = r.querySelector("[data-reveal]");
-    const cards = Array.from(r.querySelectorAll("[data-card]")).map(el => {
-      const p = el.parentElement.getBoundingClientRect();
-      return p.top + window.scrollY;
+    const cardElements = Array.from(r.querySelectorAll("[data-card]"));
+    const cards = cardElements.map(el => {
+      // Layout offsets stay stable when a card is already stuck during resize.
+      let top = 0;
+      for (let node = el.parentElement; node; node = node.offsetParent) top += node.offsetTop;
+      return top;
     });
+    const cardHeights = cardElements.map(el => el.parentElement.offsetHeight);
     this.setState({
       scrollY: window.scrollY,
       vh: window.innerHeight,
       marqueeTop: mq ? mq.getBoundingClientRect().top + window.scrollY : 0,
       revealTop: rev ? rev.getBoundingClientRect().top + window.scrollY : 99999,
       revealH: rev ? rev.offsetHeight : 1,
-      cards
+      cards,
+      cardHeights
     });
   }
 
@@ -525,7 +535,8 @@ class Component extends DCLogic {
         pos: p.pos || "top center",
         alt: "Screenshot of " + p.name,
         focus: p.focus.map(name => ({ name })),
-        top: 96 + i * 28 + "px",
+        // Oversized cards scroll fully into view before pinning at their bottom edge.
+        top: Math.min(96 + i * 28, s.vh - (s.cardHeights[i] || 0) - 24) + "px",
         scale: scale.toFixed(4)
       };
     });
