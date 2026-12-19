@@ -163,7 +163,7 @@
 
   <section id="projects" style="position: relative; z-index: 10; background: #0C0C0C; border-top-left-radius: clamp(40px, 5vw, 60px); border-top-right-radius: clamp(40px, 5vw, 60px); margin-top: -56px; padding: clamp(80px, 10vw, 128px) 20px clamp(60px, 8vw, 100px);">
     <h2 style="margin: 0 0 clamp(48px, 6vw, 80px); text-align: center; font-weight: 900; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.03em; font-size: clamp(3rem, 12vw, 160px); background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">Projects</h2>
-    <div style="max-width: 1400px; margin: 0 auto;">
+    <div data-project-stack="" style="max-width: 1400px; margin: 0 auto;">
       <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
         <div id="{{ p.key }}" data-project="{{ p.key }}" data-card-wrap="" style="height: auto; min-height: 85vh; padding-bottom: 36px; display: flex; align-items: flex-start; justify-content: center; position: sticky; top: {{ p.top }};">
           <div data-card="" style="width: 100%; border-radius: clamp(40px, 5vw, 60px); border: 2px solid #D7E2EA; background: #0C0C0C; padding: clamp(16px, 2.4vw, 32px); transform: scale({{ p.scale }}); transform-origin: top center; transition: transform 0.12s linear;">
@@ -349,7 +349,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440},&quot;marqueeSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.3,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;magnetOn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
 class Component extends DCLogic {
-  state = { scrollY: 0, vh: 800, mx: 0, my: 0, magnetOn: false, cards: [], revealTop: 99999, revealH: 1, blogPosts: [], blogLoading: true, blogError: false };
+  state = { scrollY: 0, vh: 800, mx: 0, my: 0, magnetOn: false, cards: [], cardHeights: [], revealTop: 99999, revealH: 1, blogPosts: [], blogLoading: true, blogError: false };
 
   componentDidMount() {
     this.measure();
@@ -379,11 +379,16 @@ class Component extends DCLogic {
     window.addEventListener("scroll", this.onScroll, { passive: true });
     window.addEventListener("resize", this.onResize);
     window.addEventListener("mousemove", this.onMove, { passive: true });
+    if (typeof ResizeObserver !== "undefined") {
+      this.cardObserver = new ResizeObserver(this.onResize);
+      this.root().querySelectorAll("[data-card]").forEach(el => this.cardObserver.observe(el));
+    }
     setTimeout(() => this.measure(), 400);
   }
 
   componentWillUnmount() {
     this.blogAbort?.abort();
+    this.cardObserver?.disconnect();
     window.removeEventListener("scroll", this.onScroll);
     window.removeEventListener("resize", this.onResize);
     window.removeEventListener("mousemove", this.onMove);
@@ -396,17 +401,25 @@ class Component extends DCLogic {
     const r = this.root();
     const mq = r.querySelector("[data-marquee]");
     const rev = r.querySelector("[data-reveal]");
-    const cards = Array.from(r.querySelectorAll("[data-card]")).map(el => {
-      const p = el.parentElement.getBoundingClientRect();
-      return p.top + window.scrollY;
+    const cardElements = Array.from(r.querySelectorAll("[data-card]"));
+    const stack = r.querySelector("[data-project-stack]");
+    let cardTop = stack ? stack.getBoundingClientRect().top + window.scrollY : 0;
+    const cards = cardElements.map(el => {
+      // Sticky offsetTop includes pinning; measure the unchanged normal-flow stack.
+      const top = cardTop;
+      const wrapper = el.parentElement;
+      cardTop += wrapper.offsetHeight + (parseFloat(getComputedStyle(wrapper).marginBottom) || 0);
+      return top;
     });
+    const cardHeights = cardElements.map(el => el.parentElement.offsetHeight);
     this.setState({
       scrollY: window.scrollY,
       vh: window.innerHeight,
       marqueeTop: mq ? mq.getBoundingClientRect().top + window.scrollY : 0,
       revealTop: rev ? rev.getBoundingClientRect().top + window.scrollY : 99999,
       revealH: rev ? rev.offsetHeight : 1,
-      cards
+      cards,
+      cardHeights
     });
   }
 
@@ -525,7 +538,8 @@ class Component extends DCLogic {
         pos: p.pos || "top center",
         alt: "Screenshot of " + p.name,
         focus: p.focus.map(name => ({ name })),
-        top: 96 + i * 28 + "px",
+        // Oversized cards scroll fully into view before pinning at their bottom edge.
+        top: Math.min(96 + i * 28, s.vh - (s.cardHeights[i] || 0) - 24) + "px",
         scale: scale.toFixed(4)
       };
     });

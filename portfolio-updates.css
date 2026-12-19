@@ -27,8 +27,8 @@
 .home-blog-body p{margin:0 0 25px;color:#a8b6c2;font-size:.9rem;font-weight:300;line-height:1.7;overflow-wrap:anywhere}
 .home-blog-read{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #d7e2ea26;padding-top:17px;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#9cb0c2}
 @media(max-width:1000px){.home-blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* A stacked scene must not hide tall card content on short screens. */
-@media(max-width:900px),(max-height:899px){[data-card-wrap]{position:relative!important;top:0!important;min-height:0!important;height:auto!important;margin-bottom:20px}[data-card]{transform:none!important}}
+/* Sticky offsets adapt to card height; screen height must not disable motion. */
+[data-card-wrap]:has(:focus-visible){position:relative!important;top:0!important;z-index:1}
 @media(max-width:900px){[data-card-grid]{grid-template-columns:1fr!important}[data-card-shot]{height:auto!important;aspect-ratio:16/9;order:-1}[data-card-grid]>div{min-width:0}}
 @media(max-width:600px){.home-blog{padding:45px 20px 70px}.home-blog-heading{gap:25px}.home-blog-heading p{margin-top:20px;max-width:280px}.home-blog-grid{grid-template-columns:minmax(0,1fr);gap:18px}.home-blog-empty{border-radius:26px;gap:18px;padding:30px 24px}.home-blog-icon{width:43px;height:43px;font-size:23px}.home-blog-empty p{font-size:1.2rem}.home-blog-link{font-size:.65rem;min-height:44px;padding:11px 21px;gap:25px}.home-blog-body{padding:24px}.home-blog-body h3{font-size:1.35rem}}
 @media(prefers-reduced-motion:reduce){[data-card-wrap]{position:relative!important;top:0!important;min-height:0!important;height:auto!important;margin-bottom:20px}[data-card]{transform:none!important}.home-blog-card:hover,.home-blog-card:hover img{transform:none}}
