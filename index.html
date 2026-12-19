@@ -163,7 +163,7 @@
 
   <section id="projects" style="position: relative; z-index: 10; background: #0C0C0C; border-top-left-radius: clamp(40px, 5vw, 60px); border-top-right-radius: clamp(40px, 5vw, 60px); margin-top: -56px; padding: clamp(80px, 10vw, 128px) 20px clamp(60px, 8vw, 100px);">
     <h2 style="margin: 0 0 clamp(48px, 6vw, 80px); text-align: center; font-weight: 900; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.03em; font-size: clamp(3rem, 12vw, 160px); background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">Projects</h2>
-    <div style="max-width: 1400px; margin: 0 auto;">
+    <div data-project-stack="" style="max-width: 1400px; margin: 0 auto;">
       <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
         <div id="{{ p.key }}" data-project="{{ p.key }}" data-card-wrap="" style="height: auto; min-height: 85vh; padding-bottom: 36px; display: flex; align-items: flex-start; justify-content: center; position: sticky; top: {{ p.top }};">
           <div data-card="" style="width: 100%; border-radius: clamp(40px, 5vw, 60px); border: 2px solid #D7E2EA; background: #0C0C0C; padding: clamp(16px, 2.4vw, 32px); transform: scale({{ p.scale }}); transform-origin: top center; transition: transform 0.12s linear;">
@@ -402,10 +402,13 @@ class Component extends DCLogic {
     const mq = r.querySelector("[data-marquee]");
     const rev = r.querySelector("[data-reveal]");
     const cardElements = Array.from(r.querySelectorAll("[data-card]"));
+    const stack = r.querySelector("[data-project-stack]");
+    let cardTop = stack ? stack.getBoundingClientRect().top + window.scrollY : 0;
     const cards = cardElements.map(el => {
-      // Layout offsets stay stable when a card is already stuck during resize.
-      let top = 0;
-      for (let node = el.parentElement; node; node = node.offsetParent) top += node.offsetTop;
+      // Sticky offsetTop includes pinning; measure the unchanged normal-flow stack.
+      const top = cardTop;
+      const wrapper = el.parentElement;
+      cardTop += wrapper.offsetHeight + (parseFloat(getComputedStyle(wrapper).marginBottom) || 0);
       return top;
     });
     const cardHeights = cardElements.map(el => el.parentElement.offsetHeight);
