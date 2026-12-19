@@ -620,7 +620,7 @@ function Projects(el) {
   renderer.setPixelRatio(DPR); renderer.setClearColor(0x0c0c0d, 1);
   const canvas = renderer.domElement; $('.stage', el).appendChild(canvas);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, 1, 20000);
-  const rt = new THREE.WebGLRenderTarget(2, 2, { samples: 4, type: THREE.HalfFloatType });
+  const rt = new THREE.WebGLRenderTarget(2, 2, { samples: 4 });
   const post = new THREE.ShaderMaterial({
     uniforms: { tScene: { value: rt.texture } }, vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
     fragmentShader: `
@@ -872,7 +872,7 @@ function About(el) {
   const canvas = renderer.domElement; $('.stage', el).appendChild(canvas);
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0c0c0d);
   const camera = new THREE.PerspectiveCamera(45, 1, .1, 100); camera.position.z = 13;
-  const rtBG = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType });
+  const rtBG = new THREE.WebGLRenderTarget(2, 2);
   let vw = 1, vh = 1, phone = false, K = 1;
   const worldPerPx = z => 2 * (13 - z) * Math.tan(22.5 * DEG) / vh;
 
