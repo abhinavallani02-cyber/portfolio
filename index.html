@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Abhinav Allani — Aspiring Data Scientist &amp; Business Analyst</title>
 <meta name="description" content="Abhinav Allani — high school student (Class of 2028) exploring data science, business analytics, statistics and applied AI. Founder of Choose &amp; Rise, co-founder of SilentHelp.">
 <meta property="og:type" content="website">
@@ -10,562 +10,1223 @@
 <meta property="og:description" content="Data science, business analytics and applied AI — projects, research and teaching by a high school student in Aurora, Illinois.">
 <meta property="og:image" content="uploads/hero.jpeg">
 <meta name="twitter:card" content="summary">
-<script src="./support.js"></script>
+<meta name="theme-color" content="#0c0c0d">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK4397yjA.woff2">
+<style>
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 300 500; font-display: swap; src: url(https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK4397yjA.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 300 500; font-display: swap; src: url(https://fonts.gstatic.com/s/newsreader/v26/cY9CfjOCX1hbuyalUrK439vCjohC.woff2) format("woff2"); }
+:root {
+  --bg: #0c0c0d; --ink: #ededeb; --mute: #8a8a88; --pill: #1c1c1e; --pill-h: #262628; --line: #232325;
+  --ease: cubic-bezier(.16,1,.3,1);
+  --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --serif: "Newsreader", ui-serif, Georgia, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { touch-action: none; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+::selection { background: #2e7fbf; color: #fff; }
+:focus-visible { outline: 2px solid #4fd1e0; outline-offset: 3px; }
+canvas { display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.view { position: fixed; inset: 0; opacity: 0; visibility: hidden; overflow: hidden; }
+.stage { position: absolute; inset: 0; }
+.stage canvas { width: 100%; height: 100%; touch-action: none; }
+
+/* ---------- Dock ---------- */
+.dock { position: fixed; bottom: 18px; left: 0; right: 0; margin: auto; width: max-content; display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 12px;
+  background: rgba(28,28,30,.66); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.06); box-shadow: 0 12px 40px rgba(0,0,0,.45);
+  z-index: 50; opacity: 0; pointer-events: none; }
+.dock .mark { font: 600 14px/1 var(--sans); letter-spacing: -.02em; padding: 6px 10px 6px 8px; }
+.dock .sep { width: 1px; height: 18px; background: rgba(255,255,255,.1); margin: 0 4px; }
+.tab { height: 30px; display: flex; align-items: center; padding: 0 9px; border-radius: 5px; transition: background .3s; }
+.tab:hover { background: rgba(255,255,255,.06); }
+.tab.on { background: rgba(255,255,255,.1); }
+.tab .lbl { font: italic 400 17px/1 var(--serif); max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; transition: max-width .7s var(--ease), margin .7s var(--ease), opacity .4s; }
+.tab .num { font: 500 12px/1 var(--sans); transform: translateY(-1px); transition: font-size .7s var(--ease), transform .7s var(--ease); }
+.tab.on .lbl { max-width: 120px; opacity: 1; margin-right: 3px; }
+.tab.on .num { font-size: 10px; transform: translateY(-6px); }
+.dot { width: 30px; height: 30px; border-radius: 5px; display: grid; place-items: center; transition: background .3s; }
+.dot:hover { background: rgba(255,255,255,.06); }
+.dot i { width: 4px; height: 4px; border-radius: 50%; background: var(--ink); transition: transform .5s var(--ease); }
+.dot[aria-expanded="true"] i { transform: scale(2.2); }
+.menu { position: fixed; bottom: 66px; left: 50%; margin-left: -110px; width: 220px; padding: 14px; border-radius: 8px; z-index: 49;
+  background: rgba(22,22,24,.82); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid var(--line);
+  transform: translateY(6px) scale(.98); opacity: 0; pointer-events: none; transform-origin: 50% 100%; transition: opacity .35s, transform .5s var(--ease); }
+.menu.open { transform: none; opacity: 1; pointer-events: auto; }
+.menu p { margin: 0 0 10px; font: 400 12px/1.4 var(--sans); color: var(--mute); }
+.menu a { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); font: 400 17px/1.1 var(--serif); transition: opacity .3s; }
+.menu a:hover { opacity: .6; }
+.menu a span { font: 400 11px var(--sans); color: var(--mute); }
+
+/* ---------- Gallery ---------- */
+.g-mark { position: absolute; left: 50%; top: 50%; width: 90px; transform: translate(-50%,-50%); opacity: 0; pointer-events: none; }
+.g-mark canvas { width: 100%; height: auto; }
+.g-side { position: absolute; top: 50%; overflow: hidden; transform: translateY(-50%); font: 400 13px/1.3 var(--sans); pointer-events: none; }
+.g-side span { display: block; transform: translateY(100%); }
+.g-side.l { left: 9%; } .g-side.r { right: 9%; }
+.g-count { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; overflow: hidden; font: 400 14px/1.2 var(--serif); font-variant-numeric: tabular-nums; pointer-events: none; }
+.g-count span { display: inline-block; transform: translateY(100%); }
+.g-hint { position: absolute; left: 0; right: 0; bottom: 74px; text-align: center; font: 400 10px/1 var(--sans); letter-spacing: .24em; color: var(--mute); opacity: 0; visibility: hidden; pointer-events: none; }
+.g-cap { position: absolute; left: 0; right: 0; bottom: 92px; display: flex; justify-content: center; overflow: hidden; pointer-events: none; height: 24px; }
+.g-cap .in { display: flex; gap: 6px; align-items: baseline; transform: translateY(110%); }
+.g-cap b { font: 500 13px/1.4 var(--sans); }
+.g-cap i { font: 400 14px/1.4 var(--serif); color: var(--mute); font-style: normal; }
+.g-ov { position: absolute; left: 0; right: 0; bottom: 78px; margin: auto; max-width: 600px; padding: 0 16px; opacity: 0; visibility: hidden; }
+.g-ov .top { display: flex; align-items: baseline; gap: 8px; }
+.g-ov h2 { margin: 0; font: 500 15px/1.3 var(--sans); }
+.g-ov .cat { font: 400 15px/1.3 var(--serif); color: var(--mute); flex: 1; }
+.pillbtn { height: 26px; padding: 0 10px; border-radius: 4px; background: var(--pill); font: 400 12px/26px var(--sans); transition: background .3s; white-space: nowrap; display: inline-block; }
+.pillbtn:hover { background: var(--pill-h); }
+.g-ov p { margin: 12px 0 14px; font: 400 17px/1.35 var(--serif); color: #cfcfcc; max-width: 54ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span, .tags a { font: 400 11px/1 var(--sans); padding: 6px 8px; border-radius: 4px; background: var(--pill); color: #cfcfcc; }
+.tags a { color: var(--ink); background: var(--pill-h); }
+.tags a:hover { background: #303033; }
+.cur-label { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; font: 500 12px/1 var(--sans); color: #111; background: rgba(237,237,235,.92); padding: 6px 8px; border-radius: 4px; transform: scale(.6); opacity: 0; white-space: nowrap; }
+
+/* ---------- Projects ---------- */
+.view-bubble { position: fixed; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; display: grid; place-items: center; z-index: 40; pointer-events: none;
+  background: rgba(237,237,235,.94); color: #111; font: italic 400 16px/1 var(--serif); opacity: 0; transform: scale(.6); }
+.lightbox { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 24px 16px 80px; background: rgba(8,8,9,.86);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; overflow-y: auto; touch-action: pan-y; }
+.lb-in { width: min(1100px, 100%); }
+.lb-media { width: 100%; max-height: 70vh; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #141416; margin: 0 auto; max-width: calc(70vh * 16 / 9); }
+.lb-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.lb-text { max-width: calc(70vh * 16 / 9); margin: 18px auto 0; }
+.lb-text .top { display: flex; align-items: baseline; gap: 8px; }
+.lb-text h2 { margin: 0; font: 500 15px/1.3 var(--sans); }
+.lb-text .cat { font: 400 15px/1.3 var(--serif); color: var(--mute); flex: 1; }
+.lb-text p { margin: 10px 0 14px; font: 400 17px/1.4 var(--serif); color: #cfcfcc; max-width: 62ch; }
+.lb-text dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 14px; font: 400 12px/1.5 var(--sans); }
+.lb-text dt { color: var(--mute); }
+.lb-text dd { margin: 0; color: #cfcfcc; }
+
+/* ---------- About ---------- */
+.a-hint { position: absolute; left: 0; right: 0; bottom: 78px; text-align: center; font: 400 11px/1 var(--sans); letter-spacing: .22em; color: var(--mute); opacity: 0; pointer-events: none; }
+.a-hint i { display: inline-block; font-style: normal; animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+
+@media (max-width: 1024px) { .g-side { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 </head>
 <body>
-<x-dc>
-<helmet>
-<title>Abhinav Allani — Aspiring Data Scientist &amp; Business Analyst</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-<style>
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #0C0C0C; }
-  body { font-family: 'Kanit', sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: #D7E2EA; text-decoration: none; }
-  a:hover { color: #ffffff; }
-  ::selection { background: #2E7FBF; color: #fff; }
-  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-  img { display: block; }
-  @keyframes statusPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(79, 209, 224, 0.55); } 50% { box-shadow: 0 0 0 5px rgba(79, 209, 224, 0); } }
-  a:focus-visible { outline: 2px solid #4FD1E0 !important; outline-offset: 3px !important; }
-  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  .skip-link { position: absolute; left: 16px; top: -60px; z-index: 100; background: #D7E2EA; color: #0C0C0C; padding: 10px 18px; border-radius: 999px; font-weight: 500; }
-  .skip-link:focus { top: 16px; color: #0C0C0C; }
-  [data-nav] a { white-space: nowrap; }
-  @media (max-width: 720px) {
-    [data-nav] { padding: 20px 16px 0 !important; gap: 10px !important; }
-    [data-nav] a { font-size: 0.75rem !important; letter-spacing: 0.03em !important; }
-    [data-hero-foot] { flex-direction: column !important; align-items: flex-start !important; gap: 20px !important; padding-bottom: 28px !important; }
-    [data-hero-portrait] { width: 168px !important; top: 36% !important; }
-    [data-card-grid] { grid-template-columns: 1fr !important; }
-    [data-card-shot] { height: 180px !important; }
-    [data-card] { transform: none !important; }
-    [data-card-wrap] { height: auto !important; min-height: 0 !important; position: relative !important; top: 0 !important; margin-bottom: 20px; }
-  }
-  @media (max-width: 380px) {
-    [data-nav] { padding: 18px 12px 0 !important; gap: 6px !important; }
-    [data-nav] a { font-size: 0.66rem !important; letter-spacing: 0 !important; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  }
-</style>
-</helmet>
+<a class="sr-only" href="#content">Skip to content</a>
 
-<a class="skip-link" href="#about">Skip to content</a>
-<div style="background: #0C0C0C; overflow-x: clip; font-family: 'Kanit', sans-serif;">
+<section class="view" id="v-gallery" aria-label="Gallery">
+  <div class="stage"></div>
+  <div class="g-mark"><canvas width="1" height="1"></canvas></div>
+  <div class="g-side l"><span>Abhinav Allani</span></div>
+  <div class="g-side r"><span>Data Scientist &amp; Business Analyst</span></div>
+  <div class="g-count"><span>001</span></div>
+  <div class="g-hint">DRAG TO EXPLORE</div>
+  <div class="g-cap"><div class="in"><b></b><i></i></div></div>
+  <div class="g-ov" role="dialog" aria-label="Project overview">
+    <div class="top"><h2></h2><span class="cat"></span><button class="pillbtn g-close" type="button">Close</button></div>
+    <p></p>
+    <div class="tags"></div>
+  </div>
+</section>
 
-  <section style="height: 100vh; min-height: 620px; display: flex; flex-direction: column; overflow: clip; position: relative;">
-    <nav data-nav="" aria-label="Primary" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 24px 0; position: relative; z-index: 20;">
-      <a href="#about" style="color: #D7E2EA; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; font-size: clamp(0.875rem, 1.6vw, 1.4rem); transition: opacity 0.2s ease;" style-hover="opacity: 0.7;">About</a>
-      <a href="#skills" style="color: #D7E2EA; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; font-size: clamp(0.875rem, 1.6vw, 1.4rem); transition: opacity 0.2s ease;" style-hover="opacity: 0.7;">What I do</a>
-      <a href="#projects" style="color: #D7E2EA; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; font-size: clamp(0.875rem, 1.6vw, 1.4rem); transition: opacity 0.2s ease;" style-hover="opacity: 0.7;">Projects</a>
-      <a href="#lab" style="color: #D7E2EA; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; font-size: clamp(0.875rem, 1.6vw, 1.4rem); transition: opacity 0.2s ease;" style-hover="opacity: 0.7;">Data Lab</a>
-      <a href="#contact" style="color: #D7E2EA; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; font-size: clamp(0.875rem, 1.6vw, 1.4rem); transition: opacity 0.2s ease;" style-hover="opacity: 0.7;">Contact Me</a>
-    </nav>
+<section class="view" id="v-projects" aria-label="Projects">
+  <div class="stage"></div>
+</section>
 
-    <div style="overflow: hidden; width: 100%; margin-top: 6px;">
-      <h1 style="margin: 0; width: 100%; white-space: nowrap; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -0.035em; line-height: 0.82; font-size: 8.1vw; background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">Hi, i&apos;m abhinav allani.</h1>
+<section class="view" id="v-about" aria-label="About">
+  <div class="stage"></div>
+  <div class="a-hint">SCROLL <i>→</i></div>
+</section>
+
+<div class="cur-label">Overview</div>
+<div class="view-bubble">View</div>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Project details">
+  <div class="lb-in">
+    <div class="lb-media"><img alt=""></div>
+    <div class="lb-text">
+      <div class="top"><h2></h2><span class="cat"></span><button class="pillbtn lb-close" type="button">Close</button></div>
+      <p></p>
+      <dl></dl>
+      <div class="tags"></div>
     </div>
-
-    <div data-hero-foot="" style="margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 0 24px 40px; position: relative; z-index: 20;">
-      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 400px;">
-        <p style="margin: 0; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.08; font-size: clamp(1.15rem, 2.1vw, 2rem); background: linear-gradient(100deg, #D7E2EA 0%, #4FD1E0 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">Aspiring Data Scientist &amp; Business Analyst</p>
-        <p style="margin: 0; color: rgba(215, 226, 234, 0.78); font-weight: 300; line-height: 1.55; font-size: clamp(0.85rem, 1.05vw, 1.02rem);">A high school student exploring data science, statistical analysis, and applied AI — building intelligent tools that transform information into meaningful insights and practical solutions.</p>
-      </div>
-      <div style="flex: none; display: flex; flex-wrap: wrap; gap: 12px;">
-        <a href="#projects" style="border-radius: 999px; padding: 16px 40px; color: #ffffff; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; font-size: clamp(0.75rem, 1.1vw, 1rem); background: linear-gradient(123deg, #14233F 0%, #1B3A6B 30%, #2E7FBF 65%, #4FD1E0 100%); box-shadow: 0px 4px 4px rgba(46, 127, 191, 0.28), 4px 4px 12px #2E7FBF inset; outline: 2px solid #ffffff; outline-offset: -3px;">Explore my work</a>
-        <a href="#contact" style="border-radius: 999px; border: 2px solid #D7E2EA; color: #D7E2EA; padding: 14px 36px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; font-size: clamp(0.75rem, 1.1vw, 1rem); transition: background 0.2s ease;" style-hover="background: rgba(215, 226, 234, 0.1);">Contact me</a>
-      </div>
-    </div>
-
-    <div data-hero-portrait="" style="position: absolute; left: 50%; top: 50%; z-index: 5; width: clamp(240px, 24vw, 360px); pointer-events: none; transform: translate(-50%, -50%);">
-      <img src="uploads/hero.jpeg" alt="Abhinav Allani" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 18%; border-radius: 24px; border: 1px solid rgba(215, 226, 234, 0.18);" />
-    </div>
-  </section>
-
-  <section data-marquee="" aria-hidden="true" style="background: #0C0C0C; padding: clamp(96px, 12vw, 160px) 0 40px; overflow: hidden;">
-    <div style="display: flex; flex-direction: column; gap: clamp(12px, 1.6vw, 20px);">
-      <div style="display: flex; align-items: center; gap: clamp(24px, 3vw, 48px); width: max-content; transform: translateX(calc({{ row1x }} - 33.333%)); will-change: transform; border-top: 1px solid rgba(215, 226, 234, 0.15); border-bottom: 1px solid rgba(215, 226, 234, 0.15); padding: clamp(14px, 1.8vw, 24px) 0;">
-        <sc-for list="{{ row1 }}" as="g" hint-placeholder-count="12">
-          <span style="flex: none; display: flex; align-items: center; gap: 14px; border: 1px solid rgba(215, 226, 234, 0.28); border-radius: 999px; padding: clamp(12px, 1.4vw, 18px) clamp(20px, 2.2vw, 32px); color: #D7E2EA; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1; font-size: clamp(1rem, 1.8vw, 1.6rem); background: rgba(215, 226, 234, 0.04);"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2E7FBF; flex: none;"></span>{{ g.name }}</span>
-        </sc-for>
-      </div>
-      <div style="display: flex; align-items: center; gap: clamp(24px, 3vw, 48px); width: max-content; transform: translateX({{ row2x }}); will-change: transform; border-bottom: 1px solid rgba(215, 226, 234, 0.15); padding: clamp(14px, 1.8vw, 24px) 0;">
-        <sc-for list="{{ row2 }}" as="g" hint-placeholder-count="12">
-          <span style="flex: none; display: flex; align-items: center; gap: 14px; border: 1px solid rgba(215, 226, 234, 0.16); border-radius: 999px; padding: clamp(10px, 1.2vw, 16px) clamp(18px, 2vw, 28px); color: rgba(215, 226, 234, 0.78); font-weight: 300; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1; font-size: clamp(0.85rem, 1.3vw, 1.2rem);"><span style="width: 7px; height: 7px; background: #4FD1E0; transform: rotate(45deg); flex: none;"></span>{{ g.name }}</span>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" style="position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(36px, 5vw, 60px); padding: 80px 20px; overflow: hidden;">
-    <div style="position: absolute; top: 6%; left: 5%; width: clamp(110px, 14vw, 190px); aspect-ratio: 1; border: 1px solid rgba(215, 226, 234, 0.22); border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(46, 127, 191, 0.35), transparent 62%); pointer-events: none;"></div>
-    <div style="position: absolute; bottom: 10%; left: 11%; width: clamp(90px, 12vw, 160px); aspect-ratio: 1; border: 1px solid rgba(215, 226, 234, 0.18); background: radial-gradient(circle at 70% 70%, rgba(27, 58, 107, 0.4), transparent 60%); transform: rotate(24deg); pointer-events: none;"></div>
-    <div style="position: absolute; top: 7%; right: 5%; width: clamp(110px, 14vw, 190px); aspect-ratio: 1; border: 1px solid rgba(215, 226, 234, 0.18); background: radial-gradient(circle at 30% 70%, rgba(79, 209, 224, 0.35), transparent 62%); transform: rotate(-14deg); pointer-events: none;"></div>
-    <div style="position: absolute; bottom: 9%; right: 10%; width: clamp(120px, 15vw, 200px); aspect-ratio: 1; border: 1px solid rgba(215, 226, 234, 0.22); border-radius: 50%; background: radial-gradient(circle at 60% 40%, rgba(46, 127, 191, 0.28), transparent 60%); pointer-events: none;"></div>
-
-    <h2 style="margin: 0; text-align: center; font-weight: 900; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.03em; font-size: clamp(3rem, 12vw, 160px); background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">About me</h2>
-
-    <div data-reveal="" style="position: relative; z-index: 5; max-width: 680px; display: flex; flex-direction: column; gap: 1.1em; font-size: clamp(1rem, 1.8vw, 1.25rem);">
-      <sc-for list="{{ aboutParas }}" as="para" hint-placeholder-count="5">
-        <p style="margin: 0; color: #D7E2EA; font-weight: 500; text-align: left; line-height: 1.7;"><span class="sr-only">{{ para.text }}</span><span aria-hidden="true"><sc-for list="{{ para.chars }}" as="c" hint-placeholder-count="70"><span style="opacity: {{ c.o }};">{{ c.ch }}</span></sc-for></span></p>
-      </sc-for>
-    </div>
-
-    <div style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: clamp(12px, 3vw, 32px);">
-      <a href="#contact" style="border-radius: 999px; padding: 16px 48px; color: #ffffff; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; font-size: clamp(0.75rem, 1.1vw, 1rem); background: linear-gradient(123deg, #14233F 0%, #1B3A6B 30%, #2E7FBF 65%, #4FD1E0 100%); box-shadow: 0px 4px 4px rgba(46, 127, 191, 0.28), 4px 4px 12px #2E7FBF inset; outline: 2px solid #ffffff; outline-offset: -3px;">Contact Me</a>
-      <a href="uploads/Resume.pdf.pdf" target="_blank" rel="noopener" style="border-radius: 999px; border: 2px solid #D7E2EA; color: #D7E2EA; padding: 14px 44px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; font-size: clamp(0.75rem, 1.1vw, 1rem); transition: background 0.2s ease;" style-hover="background: rgba(215, 226, 234, 0.1);">Résumé</a>
-    </div>
-
-    <div style="position: relative; z-index: 5; width: min(1040px, 100%); display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; background: rgba(215, 226, 234, 0.18); border: 1px solid rgba(215, 226, 234, 0.18); margin-top: clamp(20px, 3vw, 40px);">
-      <sc-for list="{{ facts }}" as="f" hint-placeholder-count="4">
-        <div style="background: #0C0C0C; padding: clamp(18px, 2vw, 26px); display: flex; flex-direction: column; gap: 8px; text-align: left;">
-          <span style="color: rgba(215, 226, 234, 0.45); font-weight: 300; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.66rem;">{{ f.k }}</span>
-          <span style="color: #D7E2EA; font-weight: 500; line-height: 1.35; font-size: clamp(0.9rem, 1.2vw, 1.05rem);">{{ f.v }}</span>
-        </div>
-      </sc-for>
-    </div>
-
-    <div style="position: relative; z-index: 5; width: min(1040px, 100%); display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 1.8vw, 24px); margin-top: clamp(16px, 2vw, 28px);">
-      <h3 class="sr-only">Skills</h3>
-      <sc-for list="{{ skillGroups }}" as="g" hint-placeholder-count="4">
-        <div style="flex: 1 1 230px; max-width: 320px; text-align: left; border: 1px solid rgba(215, 226, 234, 0.2); border-radius: 28px; padding: clamp(20px, 2.2vw, 28px); background: linear-gradient(160deg, rgba(215, 226, 234, 0.07), rgba(215, 226, 234, 0.02)); display: flex; flex-direction: column; gap: 10px; animation: floaty {{ g.dur }} ease-in-out infinite; animation-delay: {{ g.delay }};">
-          <span style="color: #2E7FBF; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.68rem;">{{ g.label }}</span>
-          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px;">
-            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
-              <li style="color: #D7E2EA; font-weight: 300; line-height: 1.4; font-size: clamp(0.9rem, 1.2vw, 1.05rem);">{{ it.name }}</li>
-            </sc-for>
-          </ul>
-        </div>
-      </sc-for>
-    </div>
-  </section>
-
-  <section id="skills" style="background: #FFFFFF; border-top-left-radius: clamp(40px, 5vw, 60px); border-top-right-radius: clamp(40px, 5vw, 60px); padding: clamp(80px, 10vw, 128px) 20px;">
-    <h2 style="margin: 0 0 clamp(64px, 8vw, 112px); text-align: center; color: #0C0C0C; font-weight: 900; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.03em; font-size: clamp(3rem, 12vw, 160px);">What I do</h2>
-    <div style="max-width: 1024px; margin: 0 auto; display: flex; flex-direction: column;">
-      <sc-for list="{{ services }}" as="s" hint-placeholder-count="5">
-        <div style="display: flex; align-items: center; gap: clamp(20px, 4vw, 48px); padding: clamp(32px, 4vw, 48px) 0; border-bottom: 1px solid rgba(12, 12, 12, 0.15);">
-          <span style="flex: none; color: #0C0C0C; font-weight: 900; line-height: 0.85; font-size: clamp(3rem, 10vw, 140px);">{{ s.num }}</span>
-          <div style="display: flex; flex-direction: column; gap: 10px;">
-            <span style="color: #0C0C0C; font-weight: 500; text-transform: uppercase; line-height: 1.1; font-size: clamp(1rem, 2.2vw, 2.1rem);">{{ s.name }}</span>
-            <span style="color: #0C0C0C; opacity: 0.6; font-weight: 300; line-height: 1.7; max-width: 42rem; font-size: clamp(0.85rem, 1.6vw, 1.25rem);">{{ s.text }}</span>
-          </div>
-        </div>
-      </sc-for>
-    </div>
-  </section>
-
-  <section id="projects" style="position: relative; z-index: 10; background: #0C0C0C; border-top-left-radius: clamp(40px, 5vw, 60px); border-top-right-radius: clamp(40px, 5vw, 60px); margin-top: -56px; padding: clamp(80px, 10vw, 128px) 20px clamp(60px, 8vw, 100px);">
-    <h2 style="margin: 0 0 clamp(48px, 6vw, 80px); text-align: center; font-weight: 900; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.03em; font-size: clamp(3rem, 12vw, 160px); background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">Projects</h2>
-    <div style="max-width: 1400px; margin: 0 auto;">
-      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
-        <div data-card-wrap="" style="height: 85vh; min-height: 660px; display: flex; align-items: flex-start; justify-content: center; position: sticky; top: {{ p.top }};">
-          <div data-card="" style="width: 100%; border-radius: clamp(40px, 5vw, 60px); border: 2px solid #D7E2EA; background: #0C0C0C; padding: clamp(16px, 2.4vw, 32px); transform: scale({{ p.scale }}); transform-origin: top center; transition: transform 0.12s linear;">
-            <div style="display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); flex-wrap: wrap; padding-bottom: clamp(16px, 2vw, 28px);">
-              <span style="color: #D7E2EA; font-weight: 900; line-height: 0.85; font-size: clamp(2.5rem, 6vw, 96px);">{{ p.num }}</span>
-              <div style="display: flex; flex-direction: column; gap: 6px; margin-right: auto;">
-                <span style="color: #D7E2EA; opacity: 0.55; font-weight: 300; text-transform: uppercase; letter-spacing: 0.18em; font-size: clamp(0.7rem, 1vw, 0.9rem);">{{ p.category }}</span>
-                <span style="color: #D7E2EA; font-weight: 500; text-transform: uppercase; line-height: 1.1; font-size: clamp(1.1rem, 2.4vw, 2.1rem);">{{ p.name }}</span>
-              </div>
-              <sc-if value="{{ p.href }}">
-                <a href="{{ p.href }}" target="_blank" rel="noopener" style="flex: none; border-radius: 999px; border: 2px solid #D7E2EA; color: #D7E2EA; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; padding: 14px 40px; font-size: clamp(0.8rem, 1.1vw, 1rem); transition: background 0.2s ease;" style-hover="background: rgba(215, 226, 234, 0.1);">{{ p.cta }}</a>
-              </sc-if>
-            </div>
-            <div data-card-grid="" style="display: grid; grid-template-columns: 38% 62%; gap: clamp(10px, 1.4vw, 18px); align-items: stretch;">
-              <div style="display: flex; flex-direction: column; gap: clamp(10px, 1.4vw, 18px);">
-                <div style="border-radius: clamp(32px, 4vw, 48px); border: 1px solid rgba(215, 226, 234, 0.25); padding: clamp(20px, 2.4vw, 32px); display: flex; flex-direction: column; gap: 12px; flex: 1;">
-                  <span style="color: #D7E2EA; opacity: 0.5; font-weight: 300; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75rem;">Overview</span>
-                  <span style="color: #D7E2EA; font-weight: 300; line-height: 1.6; font-size: clamp(0.85rem, 1.2vw, 1.05rem);">{{ p.overview }}</span>
-                  <ul aria-label="Focus areas" style="list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px;">
-                    <sc-for list="{{ p.focus }}" as="f" hint-placeholder-count="5">
-                      <li style="border: 1px solid rgba(215, 226, 234, 0.22); border-radius: 999px; padding: 5px 12px; color: rgba(215, 226, 234, 0.8); font-weight: 300; font-size: clamp(0.7rem, 0.9vw, 0.8rem); line-height: 1.3;">{{ f.name }}</li>
-                    </sc-for>
-                  </ul>
-                </div>
-                <div style="border-radius: clamp(32px, 4vw, 48px); background: linear-gradient(123deg, #14233F 0%, #1B3A6B 30%, #2E7FBF 65%, #4FD1E0 100%); padding: clamp(20px, 2.4vw, 32px); display: flex; flex-direction: column; gap: 12px;">
-                  <span style="color: #ffffff; opacity: 0.75; font-weight: 300; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75rem;">Role &amp; stack</span>
-                  <span style="color: #ffffff; font-weight: 500; line-height: 1.5; font-size: clamp(0.85rem, 1.2vw, 1.05rem);">{{ p.role }}</span>
-                  <span style="color: #ffffff; opacity: 0.85; font-weight: 300; line-height: 1.5; font-size: clamp(0.8rem, 1.1vw, 0.95rem);">{{ p.stack }}</span>
-                </div>
-              </div>
-              <img data-card-shot="" src="{{ p.shot }}" alt="{{ p.alt }}" loading="lazy" style="width: 100%; height: clamp(320px, 46vh, 560px); object-fit: cover; object-position: {{ p.pos }}; border-radius: clamp(40px, 5vw, 60px); background: #17171a; border: 1px solid rgba(215, 226, 234, 0.25);" />
-            </div>
-          </div>
-        </div>
-      </sc-for>
-    </div>
-  </section>
-
-  <section id="building" aria-labelledby="building-title" style="position: relative; z-index: 20; background: #0C0C0C; margin-top: 15vh; padding: clamp(70px, 9vw, 120px) 20px clamp(40px, 5vw, 72px);">
-    <div style="max-width: 1200px; margin: 0 auto;">
-      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(36px, 5vw, 64px);">
-        <h2 id="building-title" style="margin: 0; font-weight: 900; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.03em; font-size: clamp(2.4rem, 7.4vw, 104px); background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">Currently building.</h2>
-        <span style="color: rgba(215, 226, 234, 0.5); font-weight: 300; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.75rem; max-width: 320px;">Exploring data science, business analytics, and predictive modeling through hands-on projects.</span>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: clamp(14px, 1.6vw, 20px);">
-        <sc-for list="{{ building }}" as="b" hint-placeholder-count="3">
-          <article style="border: 1px solid rgba(215, 226, 234, 0.22); border-radius: 32px; padding: clamp(24px, 2.6vw, 34px); display: flex; flex-direction: column; gap: 14px; background: linear-gradient(165deg, rgba(215, 226, 234, 0.06), rgba(215, 226, 234, 0.015)); transition: border-color 0.25s ease, transform 0.25s ease;" style-hover="border-color: rgba(79, 209, 224, 0.55); transform: translateY(-4px);">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-              <span style="color: #D7E2EA; font-weight: 900; line-height: 0.85; font-size: clamp(2rem, 3.4vw, 3.2rem); opacity: 0.35;">{{ b.num }}</span>
-              <span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid {{ b.pillBorder }}; border-radius: 999px; padding: 6px 12px; color: {{ b.pillColor }}; font-weight: 400; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.62rem; line-height: 1;"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; flex: none; background: {{ b.dotFill }}; border: 1px solid {{ b.dotBorder }}; animation: {{ b.dotAnim }};"></span>{{ b.status }}</span>
-            </div>
-            <span style="color: #2E7FBF; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.68rem;">{{ b.category }}</span>
-            <h3 style="margin: 0; color: #D7E2EA; font-weight: 500; text-transform: uppercase; line-height: 1.15; font-size: clamp(1.15rem, 1.8vw, 1.6rem);">{{ b.name }}</h3>
-            <p style="margin: 0; color: rgba(215, 226, 234, 0.68); font-weight: 300; line-height: 1.6; font-size: clamp(0.85rem, 1.15vw, 1rem);">{{ b.text }}</p>
-            <div style="margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(215, 226, 234, 0.12); display: flex; flex-direction: column; gap: 10px;">
-              <span style="color: rgba(215, 226, 234, 0.4); font-weight: 300; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.62rem;">Planned technology</span>
-              <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px;">
-                <sc-for list="{{ b.tech }}" as="t" hint-placeholder-count="4">
-                  <li style="border: 1px solid rgba(215, 226, 234, 0.22); border-radius: 999px; padding: 5px 12px; color: rgba(215, 226, 234, 0.85); font-weight: 300; font-size: clamp(0.72rem, 0.9vw, 0.82rem); line-height: 1.3;">{{ t.name }}</li>
-                </sc-for>
-              </ul>
-            </div>
-          </article>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="lab" style="position: relative; z-index: 20; background: #0C0C0C; padding: clamp(40px, 5vw, 72px) 20px clamp(60px, 7vw, 100px);">
-    <div style="max-width: 1200px; margin: 0 auto;">
-      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(36px, 5vw, 64px);">
-        <h2 style="margin: 0; font-weight: 900; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.03em; font-size: clamp(2.6rem, 9vw, 120px); background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">The data lab</h2>
-        <span style="color: rgba(215, 226, 234, 0.5); font-weight: 300; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.75rem; max-width: 300px;">Experiments, technical builds, and analytical explorations.</span>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: clamp(14px, 1.6vw, 20px);">
-        <sc-for list="{{ labs }}" as="l" hint-placeholder-count="5">
-          <article style="border: 1px solid rgba(215, 226, 234, 0.22); border-radius: 32px; padding: clamp(24px, 2.6vw, 34px); display: flex; flex-direction: column; gap: 12px; min-height: 260px; background: linear-gradient(165deg, rgba(215, 226, 234, 0.06), rgba(215, 226, 234, 0.015));">
-            <span style="color: #D7E2EA; font-weight: 900; line-height: 0.85; font-size: clamp(2rem, 3.4vw, 3.2rem); opacity: 0.35;">{{ l.num }}</span>
-            <span style="color: #2E7FBF; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.68rem;">{{ l.tag }}</span>
-            <h3 style="margin: 0; color: #D7E2EA; font-weight: 500; text-transform: uppercase; line-height: 1.15; font-size: clamp(1.05rem, 1.6vw, 1.5rem);">{{ l.name }}</h3>
-            <span style="color: rgba(215, 226, 234, 0.68); font-weight: 300; line-height: 1.6; font-size: clamp(0.85rem, 1.15vw, 1rem);">{{ l.text }}</span>
-            <div style="margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(215, 226, 234, 0.12); display: flex; flex-direction: column; gap: 4px;">
-              <span style="color: rgba(215, 226, 234, 0.4); font-weight: 300; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.62rem;">Methods</span>
-              <span style="color: rgba(215, 226, 234, 0.85); font-weight: 400; line-height: 1.5; font-size: clamp(0.78rem, 1vw, 0.9rem);">{{ l.methods }}</span>
-            </div>
-          </article>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience" style="background: #FFFFFF; border-top-left-radius: clamp(40px, 5vw, 60px); border-top-right-radius: clamp(40px, 5vw, 60px); padding: clamp(80px, 10vw, 128px) 20px;">
-    <h2 style="margin: 0 0 clamp(48px, 7vw, 96px); text-align: center; color: #0C0C0C; font-weight: 900; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.03em; font-size: clamp(2.6rem, 10vw, 140px);">Experience</h2>
-    <div style="max-width: 1024px; margin: 0 auto; display: flex; flex-direction: column;">
-      <sc-for list="{{ experience }}" as="e" hint-placeholder-count="3">
-        <div style="display: flex; align-items: flex-start; gap: clamp(20px, 4vw, 48px); padding: clamp(28px, 3.5vw, 44px) 0; border-bottom: 1px solid rgba(12, 12, 12, 0.15);">
-          <span style="flex: none; color: #0C0C0C; font-weight: 900; line-height: 0.85; font-size: clamp(2.4rem, 7vw, 96px);">{{ e.num }}</span>
-          <div style="display: flex; flex-direction: column; gap: 8px;">
-            <span style="color: #0C0C0C; opacity: 0.5; font-weight: 400; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.72rem;">{{ e.period }}</span>
-            <span style="color: #0C0C0C; font-weight: 500; text-transform: uppercase; line-height: 1.15; font-size: clamp(1rem, 2vw, 1.8rem);">{{ e.role }}</span>
-            <span style="color: #0C0C0C; opacity: 0.6; font-weight: 300; line-height: 1.7; max-width: 42rem; font-size: clamp(0.85rem, 1.5vw, 1.15rem);">{{ e.text }}</span>
-          </div>
-        </div>
-      </sc-for>
-    </div>
-
-    <div style="max-width: 1024px; margin: clamp(56px, 7vw, 88px) auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(32px, 5vw, 64px);">
-      <div style="display: flex; flex-direction: column; gap: 16px;">
-        <span style="color: #0C0C0C; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.75rem;">Certifications</span>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-          <sc-for list="{{ certs }}" as="c" hint-placeholder-count="6">
-            <span style="border: 1px solid rgba(12, 12, 12, 0.25); border-radius: 999px; padding: 9px 18px; color: #0C0C0C; font-weight: 300; font-size: clamp(0.8rem, 1.1vw, 0.95rem);">{{ c.name }}</span>
-          </sc-for>
-        </div>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 16px;">
-        <span style="color: #0C0C0C; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.75rem;">Activities</span>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-          <sc-for list="{{ activities }}" as="a" hint-placeholder-count="4">
-            <span style="background: #0C0C0C; border-radius: 999px; padding: 9px 18px; color: #FFFFFF; font-weight: 300; font-size: clamp(0.8rem, 1.1vw, 0.95rem);">{{ a.name }}</span>
-          </sc-for>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" style="border-top-left-radius: clamp(40px, 5vw, 60px); border-top-right-radius: clamp(40px, 5vw, 60px); margin-top: -56px; position: relative; z-index: 10; background: #0C0C0C; padding: clamp(70px, 9vw, 130px) 24px clamp(36px, 4vw, 56px); display: flex; flex-direction: column; align-items: center; gap: clamp(24px, 4vw, 40px); text-align: center;">
-    <h2 style="margin: 0; font-weight: 900; text-transform: uppercase; line-height: 0.88; letter-spacing: -0.03em; font-size: clamp(2.4rem, 7.6vw, 116px); max-width: 1100px; background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">Let&apos;s turn data into impact.</h2>
-    <p style="margin: 0; color: #D7E2EA; font-weight: 300; line-height: 1.7; max-width: 640px; font-size: clamp(0.95rem, 1.6vw, 1.2rem);">I&apos;m interested in data science, business analytics, applied machine learning, and research opportunities where I can work with real datasets, investigate meaningful questions, and build tools that support better decisions.</p>
-    <p style="margin: 0; color: rgba(215, 226, 234, 0.6); font-weight: 300; line-height: 1.7; max-width: 640px; font-size: clamp(0.9rem, 1.4vw, 1.05rem);">Open to student research collaborations, mentorship, summer programs, and eligible internship opportunities.</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;">
-      <a href="mailto:abhinavallani02@gmail.com" style="border-radius: 999px; padding: 16px 48px; color: #ffffff; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; font-size: clamp(0.75rem, 1.1vw, 1rem); background: linear-gradient(123deg, #14233F 0%, #1B3A6B 30%, #2E7FBF 65%, #4FD1E0 100%); box-shadow: 0px 4px 4px rgba(46, 127, 191, 0.28), 4px 4px 12px #2E7FBF inset; outline: 2px solid #ffffff; outline-offset: -3px;">Email me</a>
-      <a href="uploads/Resume.pdf.pdf" target="_blank" rel="noopener" style="border-radius: 999px; border: 2px solid #D7E2EA; color: #D7E2EA; padding: 14px 44px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; font-size: clamp(0.75rem, 1.1vw, 1rem); transition: background 0.2s ease;" style-hover="background: rgba(215, 226, 234, 0.1);">Download résumé</a>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: clamp(20px, 3vw, 40px); width: min(1000px, 100%); text-align: left; margin-top: clamp(16px, 2vw, 32px);">
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        <span style="color: rgba(215, 226, 234, 0.45); font-weight: 300; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.66rem;">Email</span>
-        <a href="mailto:abhinavallani02@gmail.com" style="color: #D7E2EA; font-weight: 500; font-size: clamp(0.95rem, 1.3vw, 1.15rem);">abhinavallani02@gmail.com</a>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        <span style="color: rgba(215, 226, 234, 0.45); font-weight: 300; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.66rem;">Phone</span>
-        <a href="tel:+17402726394" style="color: #D7E2EA; font-weight: 500; font-size: clamp(0.95rem, 1.3vw, 1.15rem);">(740) 272-6394</a>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        <span style="color: rgba(215, 226, 234, 0.45); font-weight: 300; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.66rem;">LinkedIn</span>
-        <a href="https://linkedin.com/in/abhinav-allani-1a9207389" target="_blank" rel="noopener" style="color: #D7E2EA; font-weight: 500; font-size: clamp(0.95rem, 1.3vw, 1.15rem);">abhinav-allani ↗</a>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        <span style="color: rgba(215, 226, 234, 0.45); font-weight: 300; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.66rem;">Website</span>
-        <a href="https://silenthelp.org" target="_blank" rel="noopener" style="color: #D7E2EA; font-weight: 500; font-size: clamp(0.95rem, 1.3vw, 1.15rem);">silenthelp.org ↗</a>
-      </div>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; padding-top: 24px; border-top: 1px solid rgba(215, 226, 234, 0.15); width: min(900px, 100%); margin-top: 24px; color: rgba(215, 226, 234, 0.5); font-weight: 300; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.7rem;">
-      <span>© 2026 Abhinav Allani</span>
-      <span>Aurora, Illinois</span>
-      <span>Metea Valley High School</span>
-    </div>
-  </section>
+  </div>
 </div>
 
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440},&quot;marqueeSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.3,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;magnetOn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
-class Component extends DCLogic {
-  state = { scrollY: 0, vh: 800, mx: 0, my: 0, magnetOn: false, cards: [], revealTop: 99999, revealH: 1 };
+<div class="menu" id="menu">
+  <p>Open to research collaborations, mentorship, summer programs and internships.</p>
+  <a href="#about">About <span>03</span></a>
+  <a href="#projects">Projects <span>02</span></a>
+  <a href="#gallery">Gallery <span>01</span></a>
+  <a href="mailto:abhinavallani02@gmail.com">Email <span>↗</span></a>
+  <a href="uploads/Resume.pdf.pdf" target="_blank" rel="noopener">Résumé <span>↗</span></a>
+</div>
+<nav class="dock" aria-label="Primary">
+  <a class="mark" href="#gallery">AA.DS</a>
+  <span class="sep"></span>
+  <a class="tab" href="#gallery" data-view="gallery"><span class="lbl">Gallery</span><span class="num">1</span></a>
+  <a class="tab" href="#projects" data-view="projects"><span class="lbl">Projects</span><span class="num">2</span></a>
+  <a class="tab" href="#about" data-view="about"><span class="lbl">About</span><span class="num">3</span></a>
+  <span class="sep"></span>
+  <button class="dot" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+</nav>
 
-  componentDidMount() {
-    this.measure();
-    this.onScroll = () => {
-      if (this.raf) return;
-      this.raf = requestAnimationFrame(() => {
-        this.raf = null;
-        this.setState({ scrollY: window.scrollY, vh: window.innerHeight });
-      });
-    };
-    this.onResize = () => this.measure();
-    this.onMove = e => {
-      const el = this.portrait();
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      const pad = 150;
-      const inside = Math.abs(e.clientX - cx) < r.width / 2 + pad && Math.abs(e.clientY - cy) < r.height / 2 + pad;
-      if (inside) this.setState({ magnetOn: true, mx: (e.clientX - cx) / 3, my: (e.clientY - cy) / 3 });
-      else if (this.state.magnetOn) this.setState({ magnetOn: false, mx: 0, my: 0 });
-    };
-    window.addEventListener("scroll", this.onScroll, { passive: true });
-    window.addEventListener("resize", this.onResize);
-    window.addEventListener("mousemove", this.onMove, { passive: true });
-    setTimeout(() => this.measure(), 400);
-  }
+<main id="content" class="sr-only"></main>
+<noscript><p style="padding:24px;font-family:sans-serif">This portfolio uses WebGL and JavaScript. Abhinav Allani — Aspiring Data Scientist &amp; Business Analyst. Email: <a href="mailto:abhinavallani02@gmail.com">abhinavallani02@gmail.com</a>.</p></noscript>
+<script type="module">
+import * as THREE from 'three';
+const gsap = window.gsap;
 
-  componentWillUnmount() {
-    window.removeEventListener("scroll", this.onScroll);
-    window.removeEventListener("resize", this.onResize);
-    window.removeEventListener("mousemove", this.onMove);
-  }
+/* =========================================================
+   Content (from portfolio.abhinavallani02.workers.dev)
+   ========================================================= */
+const SITE = {
+  name: 'Abhinav Allani',
+  mark: 'AA.DS',
+  role: 'Data Scientist & Business Analyst',
+  email: 'abhinavallani02@gmail.com',
+  phone: '(740) 272-6394', tel: '+17402726394',
+  linkedin: 'https://linkedin.com/in/abhinav-allani-1a9207389',
+  website: 'https://silenthelp.org',
+  resume: 'uploads/Resume.pdf.pdf',
+  hero: 'A high school student exploring data science, statistical analysis, and applied AI — building intelligent tools that transform information into meaningful insights and practical solutions.'
+};
 
-  root() { return document.querySelector("x-dc") || document.body; }
-  portrait() { return this.root().querySelector('img[alt="Abhinav Allani"]'); }
+const ABOUT_PARAS = [
+  "I'm a student at Metea Valley High School in Aurora, Illinois, with a growing focus on data science, business analytics, statistics, and applied artificial intelligence.",
+  "I founded Choose & Rise, an educational platform helping students make informed decisions about college and career pathways, and co-founded SilentHelp, a student-focused digital wellness initiative.",
+  "Through these projects, I've gained experience developing data-driven applications, working with real-world information, exploring machine learning, and translating complex problems into practical solutions.",
+  "I'm also involved in AI/ML research through the Pulse High School Research Program and provide free math and Python instruction.",
+  "My long-term goal is to work at the intersection of data science, business strategy, and artificial intelligence, using data to understand problems, identify patterns, and support better decisions."
+];
+const FACTS = [['School', 'Metea Valley HS — Aurora, IL'], ['Class of', '2028'], ['GPA', '3.7 weighted / 3.6 unweighted'], ['In progress', 'AP Computer Science A']];
+const SKILLS = [
+  ['Programming', ['Python', 'JavaScript', 'Java (AP CS A, in progress)', 'HTML & CSS']],
+  ['Data science & statistics', ['Statistical Analysis', 'Machine Learning', 'Image Classification', 'Model Evaluation']],
+  ['Analytics & artificial intelligence', ['Generative AI', 'AI Automation', 'Reinforcement Learning']],
+  ['Tools & leadership', ['Cloudflare Pages', 'Google Analytics 4', 'n8n Automation', 'Research', 'Project Management', 'Leadership']]
+];
+const SERVICES = [
+  ['Data science & statistical analysis', 'Exploring datasets, identifying meaningful patterns, and applying statistical reasoning to evaluate results and understand uncertainty.'],
+  ['Business analytics & decision-making', 'Interested in translating data into practical recommendations, measuring outcomes, and understanding how organizations make evidence-based decisions.'],
+  ['Machine learning & predictive modeling', 'Building and evaluating machine learning systems, including image classification and recognition applications, with attention to model performance and reliability.'],
+  ['Data-driven product development', 'Creating web applications that turn complex information into accessible tools, combining data sources, software development, and user-focused design.'],
+  ['Research & education', 'Exploring AI/ML through mentored research while teaching mathematics, Python, and foundational problem-solving skills.']
+];
+const EXPERIENCE = [
+  ['High School Researcher — Pulse Research Program', '2026 — Present', 'Exploring AI/ML through mentor-guided research, technical experiments, model evaluation, documentation, and presentations.'],
+  ['ELL Math & Science Tutor — Metea Valley HS', '2025 — Present', 'Providing mathematics and science tutoring to English Language Learner students, focusing on concept clarification, problem-solving, and accessible explanations. ELL Tutoring Certification earned.'],
+  ['Community Volunteer', '2025 — Present', 'School and community service initiatives, 8+ hours completed and ongoing.']
+];
+const CERTS = ['Reinforcement Learning — Grade A', 'Python Programming Expert', 'Python Statistics for Data Science — Grade A', 'Generative AI Industry Applications', 'ELL Tutoring Certification', 'Student Government Participation Certificate'];
+const ACTIVITIES = ['Student Government', 'STEM Talks', 'Computer Club', 'Cricket Club', 'Key Club', 'UNICEF Club'];
+const CONTACT_INTRO = "I'm interested in data science, business analytics, applied machine learning, and research opportunities where I can work with real datasets, investigate meaningful questions, and build tools that support better decisions.";
+const CONTACT_OPEN = 'Open to student research collaborations, mentorship, summer programs, and eligible internship opportunities.';
+const LAB_INTRO = 'Experiments, technical builds, and analytical explorations.';
+const BUILDING_INTRO = 'Exploring data science, business analytics, and predictive modeling through hands-on projects.';
 
-  measure() {
-    const r = this.root();
-    const mq = r.querySelector("[data-marquee]");
-    const rev = r.querySelector("[data-reveal]");
-    const cards = Array.from(r.querySelectorAll("[data-card]")).map(el => {
-      const p = el.parentElement.getBoundingClientRect();
-      return p.top + window.scrollY;
-    });
-    this.setState({
-      scrollY: window.scrollY,
-      vh: window.innerHeight,
-      marqueeTop: mq ? mq.getBoundingClientRect().top + window.scrollY : 0,
-      revealTop: rev ? rev.getBoundingClientRect().top + window.scrollY : 99999,
-      revealH: rev ? rev.offsetHeight : 1,
-      cards
-    });
-  }
+const split = s => s.split(' · ');
+const PROJECTS = [
+  { title: 'Choose & Rise', category: 'Founder & Developer', year: 'Jan 2026 — Present', group: 'Projects', img: 'uploads/Choose%20and%20Rise.png',
+    desc: 'An educational platform integrating college and career information to help students explore academic pathways and make more informed decisions. Free for every US student.',
+    tags: ['Educational data', 'Decision support', 'College & career analytics', 'Data-driven application', 'User-focused product'],
+    details: [['Role', 'Founder · Developer · Product'], ['Stack', 'HTML · CSS · JavaScript · Cloudflare Pages · Google Analytics 4']],
+    links: [['Live project ↗', 'https://choose-and-rise.pages.dev']] },
+  { title: 'SilentHelp', category: 'Co-founder', year: '2026 — Present', group: 'Projects', img: 'uploads/silenthelp-hero.jpg',
+    desc: 'A student-focused digital wellness project exploring how behavioral signals, natural language processing, and trend analysis can support early awareness and access to human support. A prototype and awareness tool — not a clinical or diagnostic system.',
+    tags: ['Behavioral signal analysis', 'Natural language processing', 'Trend analysis', 'Machine learning', 'Privacy-aware development'],
+    details: [['Role', 'Co-founder — AI/ML & Product Development'], ['Stack', 'Python · NLP · Behavioral signals · Trend gating · Safety guardrails']],
+    links: [['Ask for a demo ↗', 'mailto:abhinavallani02@gmail.com?subject=SilentHelp'], ['silenthelp.org ↗', 'https://silenthelp.org']] },
+  { title: 'Math & Code Academy', category: 'Founder & Instructor', year: '2025 · Past project', group: 'Projects', img: 'uploads/math-and-code.jpg',
+    desc: 'A free mathematics and Python education program I ran, focused on practical problem-solving, foundational reasoning, and project-based learning. Courses covered Pre-Algebra through Algebra 2, plus Python from the basics — no cost, no prerequisites.',
+    tags: ['Mathematics', 'Python programming', 'Curriculum development', 'Student mentorship', 'Analytical thinking'],
+    details: [['Role', 'Founder · Curriculum · Instructor'], ['Stack', 'Python · Curriculum design · Teaching']], links: [] },
+  ...[
+    ['CivicReports', 'Mobile app · Civic data', 'A mobile app for reporting local civic issues, with real-time submission and status tracking — structuring messy, location-based community reports into records that can be followed up.', 'Structured data capture · Workflow design · Issue tracking'],
+    ['Personal Diet Tracker', 'Applied AI · Health', 'Photo-based meal analysis: image recognition estimates calories and a dietary breakdown from a single picture, turning an unstructured photo into nutrition data.', 'Image recognition · Estimation workflow'],
+    ['Plant Disease Detector', 'Machine learning · AgriTech', 'A machine learning model that classifies plant leaf diseases from uploaded images, making a first diagnosis step available without a specialist.', 'Image classification · Supervised learning'],
+    ['Vision Guide', 'Accessibility', 'A high-contrast scan-to-read assistant for visually impaired users, with text enhancement and a readability-first interface.', 'Image processing · Text enhancement · Accessible UI'],
+    ['Social Media Automation', 'AI pipeline', 'An end-to-end pipeline built with n8n and NVIDIA Nemotron models that generates content and schedules posts automatically.', 'Generative AI · Workflow automation (n8n)']
+  ].map(([title, category, desc, methods]) => ({ title, category, year: 'Data Lab', group: 'Data Lab', desc, tags: split(methods), details: [['Methods', methods]], links: [] })),
+  ...[
+    ['MetricFlow', 'In Development', 'Retail Analytics · Business Intelligence', 'Developing a retail analytics platform to explore sales trends, product performance, and customer purchasing patterns using historical transaction data.', ['Python', 'SQL', 'React', 'FastAPI', 'Pandas']],
+    ['College Outcomes Analysis', 'Planned', 'Education Data · Statistical Analysis', 'Planning an analysis of public college datasets to explore tuition, graduation rates, and student outcomes.', ['Python', 'Pandas', 'Statistics', 'Data Visualization']],
+    ['Predictive Analytics Lab', 'Planned', 'Machine Learning · Model Evaluation', 'Planning a machine learning study focused on comparing predictive models, measuring errors, and understanding their limitations.', ['Python', 'Scikit-learn', 'Statistics']]
+  ].map(([title, status, category, desc, tech]) => ({ title, category, year: status, group: 'Currently building', desc, tags: tech, details: [['Status', status], ['Planned technology', tech.join(' · ')]], links: [] }))
+];
+const PORTRAIT = { title: SITE.name, category: 'About', year: 'Class of 2028', img: 'uploads/hero.jpeg', desc: SITE.hero,
+  tags: ['Metea Valley HS', 'Aurora, Illinois', 'GPA 3.7 / 3.6'], links: [['About ↗', '#about'], ['Résumé ↗', SITE.resume], ['Email ↗', 'mailto:' + SITE.email]] };
+const GALLERY = [PORTRAIT, ...PROJECTS];
+PROJECTS.forEach((p, i) => { p.index = i; });
 
-  renderVals() {
-    const s = this.state;
-    const reduced = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const shots = [
-      "uploads/Choose%20and%20Rise.png",
-      "uploads/silenthelp-hero.jpg",
-      "uploads/math-and-code.jpg"
-    ];
-
-    // Verified skills only (résumé + certifications + built projects). Java = AP CS A, in progress.
-    const skills = {
-      programming: ["Python", "JavaScript", "Java (AP CS A, in progress)", "HTML & CSS"],
-      data: ["Statistical Analysis", "Machine Learning", "Image Classification", "Model Evaluation"],
-      ai: ["Generative AI", "AI Automation", "Reinforcement Learning"],
-      tools: ["Cloudflare Pages", "Google Analytics 4", "n8n Automation", "Research", "Project Management", "Leadership"]
-    };
-    const marqueeTop = [...skills.programming.map(x => x.replace(" (AP CS A, in progress)", "")), ...skills.data];
-    const marqueeBottom = [...skills.ai, ...skills.tools];
-    const loop = (arr, times) => Array.from({ length: arr.length * times }, (_, i) => ({ name: arr[i % arr.length] }));
-
-    const off = (s.scrollY - (s.marqueeTop || 0) + s.vh) * (this.props.marqueeSpeed ?? 0.3);
-    const magnetEnabled = this.props.magnetOn ?? true;
-    const shift = reduced ? 0 : Math.max(0, off - 200);
-
-    const paras = [
-      "I'm a student at Metea Valley High School in Aurora, Illinois, with a growing focus on data science, business analytics, statistics, and applied artificial intelligence.",
-      "I founded Choose & Rise, an educational platform helping students make informed decisions about college and career pathways, and co-founded SilentHelp, a student-focused digital wellness initiative.",
-      "Through these projects, I've gained experience developing data-driven applications, working with real-world information, exploring machine learning, and translating complex problems into practical solutions.",
-      "I'm also involved in AI/ML research through the Pulse High School Research Program and provide free math and Python instruction.",
-      "My long-term goal is to work at the intersection of data science, business strategy, and artificial intelligence, using data to understand problems, identify patterns, and support better decisions."
-    ];
-    const totalLen = paras.reduce((n, t) => n + t.length, 0);
-    const start = s.revealTop - s.vh * 0.8;
-    const end = s.revealTop + s.revealH - s.vh * 0.2;
-    const prog = reduced ? 1 : Math.min(1, Math.max(0, (s.scrollY - start) / Math.max(1, end - start)));
-    const lit = prog * totalLen;
-    let offset = 0;
-    const aboutParas = paras.map(text => {
-      const base = offset;
-      offset += text.length;
-      return { text, chars: text.split("").map((ch, i) => ({ ch, o: base + i < lit ? 1 : 0.2 })) };
-    });
-
-    const data = [
-      {
-        category: "Founder & Developer — Jan 2026 — Present",
-        name: "Choose & Rise",
-        href: "https://choose-and-rise.pages.dev",
-        overview: "An educational platform integrating college and career information to help students explore academic pathways and make more informed decisions. Free for every US student.",
-        focus: ["Educational data", "Decision support", "College & career analytics", "Data-driven application", "User-focused product"],
-        role: "Founder · Developer · Product",
-        stack: "HTML · CSS · JavaScript · Cloudflare Pages · Google Analytics 4",
-        shot: shots[0]
-      },
-      {
-        category: "Co-founder — 2026 — Present",
-        name: "SilentHelp",
-        href: "mailto:abhinavallani02@gmail.com?subject=SilentHelp",
-        cta: "Ask for a demo",
-        overview: "A student-focused digital wellness project exploring how behavioral signals, natural language processing, and trend analysis can support early awareness and access to human support. A prototype and awareness tool — not a clinical or diagnostic system.",
-        focus: ["Behavioral signal analysis", "Natural language processing", "Trend analysis", "Machine learning", "Privacy-aware development"],
-        role: "Co-founder — AI/ML & Product Development",
-        stack: "Python · NLP · Behavioral signals · Trend gating · Safety guardrails",
-        shot: shots[1]
-      },
-      {
-        category: "Founder & Instructor — 2025 · Past project",
-        name: "Math & Code Academy",
-        overview: "A free mathematics and Python education program I ran, focused on practical problem-solving, foundational reasoning, and project-based learning. Courses covered Pre-Algebra through Algebra 2, plus Python from the basics — no cost, no prerequisites.",
-        focus: ["Mathematics", "Python programming", "Curriculum development", "Student mentorship", "Analytical thinking"],
-        role: "Founder · Curriculum · Instructor",
-        stack: "Python · Curriculum design · Teaching",
-        shot: shots[2],
-        pos: "center"
-      }
-    ];
-
-    const total = data.length;
-    const projects = data.map((p, i) => {
-      const top = s.cards[i] || 0;
-      const next = s.cards[i + 1];
-      let scale = 1;
-      if (next && !reduced) {
-        const t = Math.min(1, Math.max(0, (s.scrollY - (top - 120)) / Math.max(1, next - top)));
-        const target = 1 - (total - 1 - i) * 0.03;
-        scale = 1 + (target - 1) * t;
-      }
-      return {
-        ...p,
-        num: "0" + (i + 1),
-        cta: p.cta || "Live project",
-        pos: p.pos || "top center",
-        alt: "Screenshot of " + p.name,
-        focus: p.focus.map(name => ({ name })),
-        top: 96 + i * 28 + "px",
-        scale: scale.toFixed(4)
-      };
-    });
-
-    // Completed Data Lab builds. Work in progress lives in `buildingData` below.
-    const lab = [
-      { name: "CivicReports", tag: "Mobile app · Civic data", status: "done", text: "A mobile app for reporting local civic issues, with real-time submission and status tracking — structuring messy, location-based community reports into records that can be followed up.", methods: "Structured data capture · Workflow design · Issue tracking" },
-      { name: "Personal Diet Tracker", tag: "Applied AI · Health", status: "done", text: "Photo-based meal analysis: image recognition estimates calories and a dietary breakdown from a single picture, turning an unstructured photo into nutrition data.", methods: "Image recognition · Estimation workflow" },
-      { name: "Plant Disease Detector", tag: "Machine learning · AgriTech", status: "done", text: "A machine learning model that classifies plant leaf diseases from uploaded images, making a first diagnosis step available without a specialist.", methods: "Image classification · Supervised learning" },
-      { name: "Vision Guide", tag: "Accessibility", status: "done", text: "A high-contrast scan-to-read assistant for visually impaired users, with text enhancement and a readability-first interface.", methods: "Image processing · Text enhancement · Accessible UI" },
-      { name: "Social Media Automation", tag: "AI pipeline", status: "done", text: "An end-to-end pipeline built with n8n and NVIDIA Nemotron models that generates content and schedules posts automatically.", methods: "Generative AI · Workflow automation (n8n)" }
-    ];
-    const done = lab.filter(l => l.status === "done");
-
-    // Currently Building. Status is "In Development" or "Planned" — nothing here is finished;
-    // move an entry into `lab` once it is.
-    const buildingData = [
-      { name: "MetricFlow", status: "In Development", category: "Retail Analytics · Business Intelligence", text: "Developing a retail analytics platform to explore sales trends, product performance, and customer purchasing patterns using historical transaction data.", tech: ["Python", "SQL", "React", "FastAPI", "Pandas"] },
-      { name: "College Outcomes Analysis", status: "Planned", category: "Education Data · Statistical Analysis", text: "Planning an analysis of public college datasets to explore tuition, graduation rates, and student outcomes.", tech: ["Python", "Pandas", "Statistics", "Data Visualization"] },
-      { name: "Predictive Analytics Lab", status: "Planned", category: "Machine Learning · Model Evaluation", text: "Planning a machine learning study focused on comparing predictive models, measuring errors, and understanding their limitations.", tech: ["Python", "Scikit-learn", "Statistics"] }
-    ];
-    const building = buildingData.map((b, i) => {
-      const active = b.status === "In Development";
-      return {
-        ...b,
-        num: "0" + (i + 1),
-        tech: b.tech.map(name => ({ name })),
-        pillColor: active ? "#4FD1E0" : "rgba(215, 226, 234, 0.6)",
-        pillBorder: active ? "rgba(79, 209, 224, 0.45)" : "rgba(215, 226, 234, 0.25)",
-        dotFill: active ? "#4FD1E0" : "transparent",
-        dotBorder: active ? "#4FD1E0" : "rgba(215, 226, 234, 0.6)",
-        dotAnim: active ? "statusPulse 2.4s ease-in-out infinite" : "none"
-      };
-    });
-
-    return {
-      row1: loop(marqueeTop, 3),
-      row2: loop(marqueeBottom, 3),
-      row1x: shift + "px",
-      row2x: -shift + "px",
-      magX: (magnetEnabled ? s.mx : 0).toFixed(1) + "px",
-      magY: (magnetEnabled ? s.my : 0).toFixed(1) + "px",
-      magT: s.magnetOn ? "transform 0.3s ease-out" : "transform 0.6s ease-in-out",
-      aboutParas,
-      projects,
-      facts: [
-        { k: "School", v: "Metea Valley HS — Aurora, IL" },
-        { k: "Class of", v: "2028" },
-        { k: "GPA", v: "3.7 weighted / 3.6 unweighted" },
-        { k: "In progress", v: "AP Computer Science A" }
-      ],
-      skillGroups: [
-        { label: "Programming", items: skills.programming.map(name => ({ name })), dur: "6.5s", delay: "0s" },
-        { label: "Data science & statistics", items: skills.data.map(name => ({ name })), dur: "7.5s", delay: "0.6s" },
-        { label: "Analytics & artificial intelligence", items: skills.ai.map(name => ({ name })), dur: "7s", delay: "1.2s" },
-        { label: "Tools & leadership", items: skills.tools.map(name => ({ name })), dur: "8s", delay: "1.8s" }
-      ],
-      labs: done.map((l, i) => ({ ...l, num: "0" + (i + 1) })),
-      building,
-      experience: [
-        { num: "01", role: "High School Researcher — Pulse Research Program", period: "2026 — Present", text: "Exploring AI/ML through mentor-guided research, technical experiments, model evaluation, documentation, and presentations." },
-        { num: "02", role: "ELL Math & Science Tutor — Metea Valley HS", period: "2025 — Present", text: "Providing mathematics and science tutoring to English Language Learner students, focusing on concept clarification, problem-solving, and accessible explanations. ELL Tutoring Certification earned." },
-        { num: "03", role: "Community Volunteer", period: "2025 — Present", text: "School and community service initiatives, 8+ hours completed and ongoing." }
-      ],
-      certs: [
-        { name: "Reinforcement Learning — Grade A" },
-        { name: "Python Programming Expert" },
-        { name: "Python Statistics for Data Science — Grade A" },
-        { name: "Generative AI Industry Applications" },
-        { name: "ELL Tutoring Certification" },
-        { name: "Student Government Participation Certificate" }
-      ],
-      activities: [
-        { name: "Student Government" },
-        { name: "STEM Talks" },
-        { name: "Computer Club" },
-        { name: "Cricket Club" },
-        { name: "Key Club" },
-        { name: "UNICEF Club" }
-      ],
-      services: [
-        { num: "01", name: "Data science & statistical analysis", text: "Exploring datasets, identifying meaningful patterns, and applying statistical reasoning to evaluate results and understand uncertainty." },
-        { num: "02", name: "Business analytics & decision-making", text: "Interested in translating data into practical recommendations, measuring outcomes, and understanding how organizations make evidence-based decisions." },
-        { num: "03", name: "Machine learning & predictive modeling", text: "Building and evaluating machine learning systems, including image classification and recognition applications, with attention to model performance and reliability." },
-        { num: "04", name: "Data-driven product development", text: "Creating web applications that turn complex information into accessible tools, combining data sources, software development, and user-focused design." },
-        { num: "05", name: "Research & education", text: "Exploring AI/ML through mentored research while teaching mathematics, Python, and foundational problem-solving skills." }
-      ]
-    };
-  }
+/* =========================================================
+   Shared helpers
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const isTouch = matchMedia('(hover: none), (pointer: coarse)').matches;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR = Math.min(devicePixelRatio || 1, 2);
+const SANS = '"Geist", ui-sans-serif, system-ui, sans-serif';
+const SERIF = '"Newsreader", ui-serif, Georgia, serif';
+const DEG = Math.PI / 180;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const measureCtx = document.createElement('canvas').getContext('2d');
+function setFont(g, font, ls = 0) { g.font = font; if ('letterSpacing' in g) g.letterSpacing = ls + 'px'; }
+function textW(font, text, ls = 0) { setFont(measureCtx, font, ls); return measureCtx.measureText(text).width; }
+function wrap(font, text, maxW, ls = 0) {
+  const words = text.split(' '); const lines = []; let cur = '';
+  for (const w of words) { const t = cur ? cur + ' ' + w : w; if (cur && textW(font, t, ls) > maxW) { lines.push(cur); cur = w; } else cur = t; }
+  if (cur) lines.push(cur); return lines;
+}
+function makeCanvas(w, h, dpr = DPR) {
+  const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w * dpr)); c.height = Math.max(1, Math.ceil(h * dpr));
+  const g = c.getContext('2d', { willReadFrequently: true }); g.scale(dpr, dpr); return [c, g];
+}
+function canvasTex(c) {
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t;
 }
 
+/* Generated covers for builds that have no screenshot */
+function makeCover(item) {
+  const W = 1280, H = 720; const [c, g] = makeCanvas(W, H, 1);
+  const r = rng(item.title.length * 7919 + item.title.charCodeAt(0) * 31);
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#121316'); bg.addColorStop(1, '#0a0a0b'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const hue = item.group === 'Data Lab' ? ['46,127,191', '79,209,224'] : ['79,209,224', '120,140,255'];
+  for (let k = 0; k < 2; k++) {
+    const x = W * (0.25 + r() * 0.6), y = H * (0.15 + r() * 0.5), rad = 380 + r() * 260;
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, `rgba(${hue[k]},0.28)`); gr.addColorStop(1, `rgba(${hue[k]},0)`); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  }
+  g.strokeStyle = 'rgba(255,255,255,0.045)'; g.lineWidth = 1;
+  for (let x = 0; x <= W; x += 64) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, H); g.stroke(); }
+  for (let y = 0; y <= H; y += 64) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(W, y + .5); g.stroke(); }
+  const kind = item.index % 3; const x0 = 520, x1 = 1210, y0 = 140, y1 = 470;
+  if (kind === 0) {
+    g.strokeStyle = 'rgba(79,209,224,0.9)'; g.lineWidth = 3; g.beginPath(); let v = 0.5; const pts = [];
+    for (let i = 0; i <= 14; i++) { v = clamp(v + (r() - 0.42) * 0.25, 0.05, 0.95); pts.push([x0 + (x1 - x0) * i / 14, y1 - (y1 - y0) * v]); }
+    pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
+    g.lineTo(x1, y1); g.lineTo(x0, y1); g.closePath(); const fg = g.createLinearGradient(0, y0, 0, y1); fg.addColorStop(0, 'rgba(79,209,224,0.25)'); fg.addColorStop(1, 'rgba(79,209,224,0)'); g.fillStyle = fg; g.fill();
+    g.fillStyle = '#ededeb'; pts.forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); });
+  } else if (kind === 1) {
+    for (let i = 0; i < 90; i++) { const t = r(); const x = x0 + (x1 - x0) * t; const y = y1 - (y1 - y0) * clamp(t * 0.75 + (r() - 0.5) * 0.35 + 0.1, 0, 1);
+      g.fillStyle = r() > 0.75 ? 'rgba(237,237,235,0.9)' : 'rgba(79,209,224,0.75)'; g.beginPath(); g.arc(x, y, 3 + r() * 5, 0, 7); g.fill(); }
+    g.strokeStyle = 'rgba(237,237,235,0.5)'; g.setLineDash([10, 8]); g.lineWidth = 2; g.beginPath(); g.moveTo(x0, y1 - 20); g.lineTo(x1, y0 + 50); g.stroke(); g.setLineDash([]);
+  } else {
+    const n = 11, bw = (x1 - x0) / n;
+    for (let i = 0; i < n; i++) { const v = 0.15 + r() * 0.85; const h = (y1 - y0) * v; g.fillStyle = i === n - 3 ? 'rgba(79,209,224,0.95)' : 'rgba(237,237,235,0.16)'; g.fillRect(x0 + i * bw + 6, y1 - h, bw - 12, h); }
+  }
+  g.fillStyle = '#8a8a88'; setFont(g, `500 22px ${SANS}`, 2.2); g.textBaseline = 'alphabetic'; g.fillText(item.category.toUpperCase(), 64, 92);
+  g.textAlign = 'right'; g.fillText(item.year.toUpperCase(), W - 64, 92); g.textAlign = 'left';
+  g.fillStyle = '#ededeb'; setFont(g, `300 104px ${SERIF}`, -1); const lines = wrap(`300 104px ${SERIF}`, item.title, 760, -1);
+  lines.forEach((l, i) => g.fillText(l, 60, H - 76 - (lines.length - 1 - i) * 108));
+  return c;
+}
+
+const srcCache = new Map(), texCache = new Map();
+function loadImage(src) { return new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+function itemSource(item) {
+  if (!srcCache.has(item)) srcCache.set(item, item.img ? loadImage(item.img).then(img => {
+    const w = Math.min(1280, img.naturalWidth), h = Math.round(w * img.naturalHeight / img.naturalWidth);
+    const [c, g] = makeCanvas(w, h, 1); g.drawImage(img, 0, 0, w, h); return c;
+  }) : Promise.resolve(makeCover(item)));
+  return srcCache.get(item);
+}
+function itemTexture(item) {
+  if (!texCache.has(item)) texCache.set(item, itemSource(item).then(c => {
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.userData.aspect = c.width / c.height; return t;
+  }));
+  return texCache.get(item);
+}
+async function itemURL(item) { return item.img || (await itemSource(item)).toDataURL('image/jpeg', 0.9); }
+const linkAttrs = href => /^(https?:|mailto:|tel:|uploads\/)/.test(href) && !href.startsWith('mailto:') && !href.startsWith('tel:') ? ' target="_blank" rel="noopener"' : '';
+
+/* =========================================================
+   Dock, cursor label, router
+   ========================================================= */
+const dock = $('.dock'), menu = $('#menu'), dotBtn = $('.dot');
+let dockShown = false;
+function showDock() {
+  if (dockShown) return; dockShown = true;
+  gsap.fromTo(dock, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'expo.out', onStart: () => { dock.style.pointerEvents = 'auto'; } });
+}
+function setMenu(open) { menu.classList.toggle('open', open); dotBtn.setAttribute('aria-expanded', String(open)); }
+dotBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('pointerdown', e => { if (!e.target.closest('#menu, .dot')) setMenu(false); });
+
+const curLabel = $('.cur-label');
+const curX = gsap.quickTo(curLabel, 'x', { duration: .5, ease: 'power3.out' });
+const curY = gsap.quickTo(curLabel, 'y', { duration: .5, ease: 'power3.out' });
+addEventListener('pointermove', e => { curX(e.clientX + 14); curY(e.clientY + 14); });
+let curLabelOn = false;
+function setCurLabel(text) {
+  if (text) curLabel.textContent = text;
+  const on = !!text && !isTouch;
+  if (on === curLabelOn) return; curLabelOn = on;
+  gsap.to(curLabel, on ? { scale: 1, opacity: 1, duration: .6, ease: 'power4.out' } : { scale: .6, opacity: 0, duration: .4, ease: 'power3.out' });
+}
+
+/* =========================================================
+   View 1 — Gallery (sphere)
+   ========================================================= */
+function Gallery(el) {
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isTouch });
+  renderer.setPixelRatio(DPR); renderer.setClearColor(0x0c0c0d, 0);
+  const canvas = renderer.domElement; $('.stage', el).appendChild(canvas);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .1, 100); camera.position.z = 12;
+  const group = new THREE.Group(); scene.add(group);
+  const S = {}; let vw = 1, vh = 1;
+  const px = v => v * (24 * Math.tan(30 * DEG)) / vh;
+
+  const N = 20, geo = new THREE.PlaneGeometry(1, 1), planes = [];
+  for (let i = 0; i < N; i++) {
+    const item = GALLERY[i % GALLERY.length];
+    const mat = new THREE.MeshBasicMaterial({ color: 0x1b1b1d, transparent: true, side: THREE.DoubleSide, depthWrite: false, opacity: 0 });
+    const mesh = new THREE.Mesh(geo, mat); group.add(mesh);
+    const y = i * (2 / N) - 1 + 1 / N, r = Math.sqrt(1 - y * y), a = Math.PI * (3 - Math.sqrt(5)) * i;
+    const p = { i, item, mesh, mat, unit: new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r), aspect: 16 / 9, size: .01, opacity: 0, c: 0, et: 0, e: 0, ang: -Math.PI / 2 + i * 36 * DEG, stack: i < 10 ? i * 1.5 : 0 };
+    mesh.userData.p = p; planes.push(p);
+  }
+  const loadPlane = p => itemTexture(p.item).then(t => { p.mat.map = t; p.mat.color.set(0xffffff); p.mat.needsUpdate = true; p.aspect = t.userData.aspect; }).catch(() => {});
+
+  function layout() {
+    vw = innerWidth; vh = innerHeight; renderer.setSize(vw, vh, false); camera.aspect = vw / vh; camera.updateProjectionMatrix();
+    const mid = vw >= 1025 && vw <= 1440 ? .8 : 1; S.phone = vw <= 640;
+    S.plane = S.phone ? 72 : 104 * mid; S.center = S.plane * 120 / 82;
+    S.r = S.phone ? Math.max(90, vw / 2 - 24 - S.plane / 2) : 250 * mid; S.circle = 240 * (S.phone ? .75 : 1);
+  }
+  layout();
+
+  // wordmark canvas
+  (() => { const font = `600 64px ${SANS}`; const w = textW(font, SITE.mark, -1.28) + 8; const c = $('.g-mark canvas', el); c.width = Math.ceil(w * 2); c.height = 160;
+    const g = c.getContext('2d'); g.scale(2, 2); setFont(g, font, -1.28); g.fillStyle = '#ededeb'; g.textBaseline = 'middle'; g.fillText(SITE.mark, 4, 42); })();
+
+  const st = { introDone: false, circleRot: 0, spin: 0, spinMul: 1, interacted: false, vel: { x: 0, y: 0 }, ang: { x: 0, y: 0 }, sm: { x: 0, y: 0 }, zoom: null, expand: 0, ov: 0, ovOpen: false };
+  const E3 = gsap.parseEase('power3.out');
+  const sides = $$('.g-side span', el), count = $('.g-count span', el), hint = $('.g-hint', el), mark = $('.g-mark', el);
+
+  function runIntro() {
+    planes.forEach(p => { p.mesh.visible = false; });
+    if (reduced) {
+      planes.forEach(p => { p.e = 1; p.opacity = 1; loadPlane(p); });
+      st.introDone = true; gsap.set(sides, { yPercent: 0 }); gsap.set(hint, { autoAlpha: 1 }); showDock(); return;
+    }
+    gsap.to(mark, { opacity: 1, duration: .6, delay: .2 });
+    gsap.fromTo(sides, { yPercent: 100 }, { yPercent: 0, duration: .9, ease: 'expo.out', stagger: .07, delay: .5 });
+    gsap.fromTo(count, { yPercent: 100 }, { yPercent: 0, duration: .75, ease: 'power4.out', delay: .5 });
+    const cnt = { v: 1 }; const setC = () => { count.textContent = String(Math.round(cnt.v)).padStart(3, '0'); };
+    let loaded = 0;
+    const ready = new Promise(res => {
+      setTimeout(() => planes.forEach(p => loadPlane(p).then(() => {
+        if (p.i >= 10) return; loaded++;
+        gsap.to(cnt, { v: Math.min(99, loaded * 10), duration: .5, ease: 'power1.out', onUpdate: setC, overwrite: true });
+        if (loaded === 10) res();
+      })), 200);
+      setTimeout(res, 30000);
+    });
+    Promise.all([ready, wait(2000)]).then(() => {
+      gsap.to(cnt, { v: 100, duration: .35, onUpdate: setC, overwrite: true, onComplete: () => gsap.to(count, { yPercent: -110, duration: .6, ease: 'power3.in' }) });
+      const first = planes.slice(0, 10); st.spin = 1;
+      const tl = gsap.timeline({ delay: .3 });
+      tl.to(first, { opacity: 1, duration: 1, ease: 'power3.out', stagger: .1 }, 0)
+        .fromTo(first, { size: .01 }, { size: 70, duration: 1, ease: 'back.out(1.7)', stagger: .1 }, 0)
+        .to(st, { spinMul: 7.3, duration: 1, ease: 'power2.in' }, 1.3)
+        .addLabel('col', 2.1)
+        .to(mark, { opacity: 0, duration: .75, ease: 'power2.inOut' }, 'col')
+        .to(sides, { yPercent: -110, duration: .6, ease: 'power3.in', stagger: .05 }, 'col')
+        .to(first, { c: 1, size: () => S.center, duration: 1.25, ease: 'power2.inOut', stagger: .05 }, 'col')
+        .add(explode, 'col+=1.9');
+    });
+  }
+  function explode() {
+    st.spin = 0;
+    gsap.to(planes, { et: 1, duration: 1, ease: 'none', onUpdate: () => planes.forEach(p => { p.e = E3(p.et); }) });
+    gsap.to(planes, { size: () => S.plane, opacity: 1, duration: 1, ease: 'power3.out', onComplete: () => { st.introDone = true; } });
+    gsap.fromTo(sides, { yPercent: 100 }, { yPercent: 0, duration: .9, ease: 'expo.out', stagger: .07, delay: .2 });
+    showDock(); gsap.to(hint, { autoAlpha: 1, duration: .8, delay: .4 });
+  }
+
+  /* ---- caption ---- */
+  const capIn = $('.g-cap .in', el); let capItem = null;
+  function setCaption(item) {
+    if (item === capItem) return; capItem = item; gsap.killTweensOf(capIn);
+    gsap.to(capIn, { yPercent: -110, duration: .25, ease: 'power2.in', onComplete: () => {
+      if (!capItem) return; $('b', capIn).textContent = capItem.title; $('i', capIn).textContent = capItem.category;
+      gsap.fromTo(capIn, { yPercent: 110 }, { yPercent: 0, duration: .6, ease: 'expo.out' });
+    } });
+  }
+
+  /* ---- overview ---- */
+  const ov = $('.g-ov', el);
+  function openOverview() {
+    const it = st.zoom.item; st.ovOpen = true;
+    $('h2', ov).textContent = it.title; $('.cat', ov).textContent = `${it.category}, ${it.year}`; $('p', ov).textContent = it.desc;
+    $('.tags', ov).innerHTML = it.tags.slice(0, 3).map(t => `<span>${esc(t)}</span>`).join('') + it.links.map(([l, h]) => `<a href="${esc(h)}"${linkAttrs(h)}>${esc(l)}</a>`).join('');
+    gsap.to(st, { ov: 1, duration: .8, ease: 'power4.out', overwrite: 'auto' });
+    gsap.fromTo(ov, { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, ease: 'expo.out', delay: .12 });
+    setCaption(null);
+  }
+  function closeOverview() {
+    if (!st.ovOpen) return; st.ovOpen = false;
+    gsap.to(st, { ov: 0, duration: .8, ease: 'power4.out', overwrite: 'auto' });
+    gsap.to(ov, { autoAlpha: 0, y: 8, duration: .3, ease: 'power2.in' });
+  }
+  function expand(p) {
+    st.zoom = p; gsap.killTweensOf(st, 'expand'); gsap.to(st, { expand: 1, duration: .8, ease: 'power4.out' }); setCaption(null);
+  }
+  function collapse() {
+    if (!st.zoom) return; closeOverview(); gsap.killTweensOf(st, 'expand');
+    gsap.to(st, { expand: 0, duration: .8, ease: 'power4.out', onComplete: () => { st.zoom = null; } });
+    setCurLabel(null);
+  }
+  $('.g-close', ov).addEventListener('click', collapse);
+
+  /* ---- pointer ---- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const ptr = { x: -1, y: -1, down: false, sx: 0, sy: 0, lx: 0, ly: 0, path: 0, dirty: false, inside: false };
+  const pts = new Map(); let pinch = 0;
+  function pick(x, y) {
+    ndc.set(x / vw * 2 - 1, -(y / vh) * 2 + 1); ray.setFromCamera(ndc, camera);
+    const list = st.zoom ? [st.zoom.mesh] : planes.filter(p => p.mesh.visible && p.mat.opacity > .5).map(p => p.mesh);
+    const hit = ray.intersectObjects(list, false)[0]; return hit ? hit.object.userData.p : null;
+  }
+  const interact = () => { if (st.introDone) st.interacted = true; };
+  canvas.addEventListener('pointerdown', e => {
+    pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+    Object.assign(ptr, { down: true, sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, path: 0 });
+    try { canvas.setPointerCapture(e.pointerId); } catch {}
+    interact();
+  });
+  canvas.addEventListener('pointermove', e => {
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.dirty = true; ptr.inside = true;
+    if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (!ptr.down) return;
+    if (pts.size >= 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (!st.zoom) st.vel.x += (pinch - d) * .0002; pinch = d; ptr.path += 99; return; }
+    const dx = e.clientX - ptr.lx, dy = e.clientY - ptr.ly; ptr.lx = e.clientX; ptr.ly = e.clientY; ptr.path += Math.hypot(dx, dy);
+    if (st.introDone && !st.zoom) { st.vel.x += dx * .001; st.vel.y += dy * .001; }
+  });
+  const up = e => {
+    pts.delete(e.pointerId); if (!ptr.down) return; if (pts.size) return; ptr.down = false;
+    const moved = Math.hypot(e.clientX - ptr.sx, e.clientY - ptr.sy);
+    if (e.type === 'pointerup' && moved < 6 && ptr.path < 10) click(e.clientX, e.clientY);
+  };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('pointerleave', () => { ptr.inside = false; ptr.dirty = true; });
+  canvas.addEventListener('wheel', e => { e.preventDefault(); interact(); if (st.introDone && !st.zoom) st.vel.x += e.deltaY * .0002; }, { passive: false });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && current === 'gallery') collapse(); });
+
+  function click(x, y) {
+    if (!st.introDone) return; const hit = pick(x, y);
+    if (st.zoom) { if (hit === st.zoom) { st.ovOpen ? closeOverview() : openOverview(); ptr.dirty = true; } else collapse(); return; }
+    if (hit) expand(hit);
+  }
+  function hover() {
+    ptr.dirty = false; let cursor = 'default';
+    const hit = ptr.inside && st.introDone ? pick(ptr.x, ptr.y) : null;
+    if (st.zoom) { setCaption(null); setCurLabel(hit ? (st.ovOpen ? 'Close' : 'Overview') : null); if (hit) cursor = 'pointer'; }
+    else {
+      setCurLabel(null); setCaption(hit ? hit.item : null);
+      if (hit) cursor = 'pointer'; else if (Math.hypot(ptr.x - vw / 2, ptr.y - vh / 2) < 250) cursor = 'grab';
+    }
+    if (ptr.down && ptr.path > 10) cursor = 'grabbing';
+    canvas.style.cursor = cursor;
+  }
+
+  /* ---- frame ---- */
+  const AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0);
+  const qAuto = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(Math.sin(23 * DEG), Math.cos(23 * DEG), 0), .001);
+  const qx = new THREE.Quaternion(), qy = new THREE.Quaternion(), invQ = new THREE.Quaternion();
+  const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3();
+  function frame() {
+    if (st.introDone) {
+      st.ang.x += st.vel.x; st.ang.y += st.vel.y; st.vel.x *= .94; st.vel.y *= .94;
+      const nx = st.sm.x + (st.ang.x - st.sm.x) * .11, ny = st.sm.y + (st.ang.y - st.sm.y) * .11;
+      const dx = nx - st.sm.x, dy = ny - st.sm.y; st.sm.x = nx; st.sm.y = ny;
+      if (dx || dy) { qy.setFromAxisAngle(AY, dx); qx.setFromAxisAngle(AX, dy); group.quaternion.premultiply(qy).premultiply(qx); }
+      if (!st.interacted && !reduced && !st.zoom) group.quaternion.premultiply(qAuto);
+      if (Math.abs(st.vel.x) + Math.abs(st.vel.y) > .0005) ptr.dirty = true;
+    }
+    if (st.spin) st.circleRot += .5 * DEG * st.spinMul;
+    invQ.copy(group.quaternion).invert();
+    const rad = px(S.r), zp = st.zoom, ex = st.expand;
+    for (const p of planes) {
+      if (p.i < 10) v1.set(Math.cos(p.ang + st.circleRot), Math.sin(p.ang + st.circleRot), 0).multiplyScalar(px(S.circle)); else v1.set(0, 0, 0);
+      v2.set(0, 0, px(p.stack)); v1.lerp(v2, p.c);
+      v3.copy(p.unit).multiplyScalar(rad);
+      const pos = p.mesh.position.lerpVectors(v1, v3, p.e).multiplyScalar(1 + .1 * Math.sin(Math.PI * p.et));
+      const sz = st.introDone ? S.plane : p.size; let sx, sy;
+      if (p.aspect >= 1) { sx = sz; sy = sz / p.aspect; } else { sy = sz; sx = sz * p.aspect; }
+      let op = p.opacity;
+      if (zp) {
+        if (p === zp) {
+          let th = .7 * (vh - 290 * st.ov), tw = th * p.aspect;
+          if (tw > vw - 16) { tw = vw - 16; th = tw / p.aspect; }
+          v2.set(0, px(290 * st.ov / 2), 0).applyQuaternion(invQ); pos.lerp(v2, ex);
+          sx += (tw - sx) * ex; sy += (th - sy) * ex;
+        } else { pos.multiplyScalar(1 + .8 * ex); op *= 1 - .9 * ex; }
+      }
+      p.mesh.scale.set(px(sx), px(sy), 1); p.mat.opacity = op; p.mesh.visible = op > .001; p.mesh.quaternion.copy(invQ);
+      const top = p === zp; p.mesh.renderOrder = top ? 10 : 0; if (p.mat.depthTest === top) { p.mat.depthTest = !top; }
+    }
+    if (ptr.dirty) hover();
+    renderer.render(scene, camera);
+  }
+  let raf = 0, started = false;
+  const loop = () => { raf = requestAnimationFrame(loop); frame(); };
+  addEventListener('resize', () => { layout(); });
+  return {
+    start() { if (!started) { started = true; runIntro(); } layout(); cancelAnimationFrame(raf); loop(); },
+    stop() { cancelAnimationFrame(raf); setCurLabel(null); }
+  };
+}
+
+/* =========================================================
+   Lightbox (shared)
+   ========================================================= */
+const lb = $('.lightbox');
+let lbOpen = false;
+async function openLightbox(item) {
+  lbOpen = true;
+  $('h2', lb).textContent = item.title; $('.cat', lb).textContent = `${item.category}, ${item.year}`; $('p', lb).textContent = item.desc;
+  $('dl', lb).innerHTML = [['Focus', item.tags.join(' · ')], ...item.details].map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  $('.tags', lb).innerHTML = item.links.map(([l, h]) => `<a href="${esc(h)}"${linkAttrs(h)}>${esc(l)}</a>`).join('');
+  const img = $('img', lb); img.alt = 'Screenshot of ' + item.title; img.src = await itemURL(item);
+  gsap.to(lb, { autoAlpha: 1, duration: .45 });
+  gsap.fromTo('.lb-in', { scale: .94, y: 20 }, { scale: 1, y: 0, duration: .9, ease: 'expo.out' });
+}
+function closeLightbox() {
+  if (!lbOpen) return; lbOpen = false;
+  gsap.to(lb, { autoAlpha: 0, duration: .35, onComplete: () => { $('img', lb).removeAttribute('src'); } });
+}
+lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lb-close')) closeLightbox(); if (e.target.closest('a[href^="#"]')) closeLightbox(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+/* =========================================================
+   View 2 — Projects (WebGL grid with glass-lens edges)
+   ========================================================= */
+const VERT = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+function Projects(el) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(DPR); renderer.setClearColor(0x0c0c0d, 1);
+  const canvas = renderer.domElement; $('.stage', el).appendChild(canvas);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, 1, 20000);
+  const rt = new THREE.WebGLRenderTarget(2, 2, { samples: 4, type: THREE.HalfFloatType });
+  const post = new THREE.ShaderMaterial({
+    uniforms: { tScene: { value: rt.texture } }, vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: `
+      uniform sampler2D tScene; varying vec2 vUv;
+      vec3 toSRGB(vec3 c){ c = max(c, 0.0); return mix(c * 12.92, 1.055 * pow(c, vec3(1.0/2.4)) - 0.055, step(0.0031308, c)); }
+      void main(){
+        const float band = 0.08; const float strength = 1.0;
+        vec2 uv = vUv; float t = 0.0; float dir = 0.0;
+        if (uv.y > 1.0 - band) { t = (uv.y - (1.0 - band)) / band; dir = -1.0; }
+        else if (uv.y < band) { t = (band - uv.y) / band; dir = 1.0; }
+        vec3 col;
+        if (dir == 0.0) col = texture2D(tScene, uv).rgb;
+        else {
+          float sag = 1.0 - sqrt(max(1.0 - t * t, 0.0));
+          vec2 suv = uv + vec2(0.0, dir * sag * band * strength);
+          vec3 acc = vec3(0.0), wsum = vec3(0.0);
+          for (int i = 0; i < 16; i++) {
+            float s = float(i) / 15.0;
+            vec3 w = vec3(smoothstep(0.8, 0.2, s), smoothstep(0.0, 0.5, s) * smoothstep(1.0, 0.5, s), smoothstep(0.2, 0.8, s));
+            float off = (s - 0.5) * 0.01 * sag * 3.0;
+            acc += texture2D(tScene, clamp(suv + vec2(0.0, off), 0.0, 1.0)).rgb * w; wsum += w;
+          }
+          col = acc / wsum;
+        }
+        gl_FragColor = vec4(toSRGB(col), 1.0);
+      }`, depthTest: false, depthWrite: false
+  });
+  const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post));
+
+  const plane = new THREE.PlaneGeometry(1, 1);
+  const textMesh = (c, w, h) => { const m = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ map: canvasTex(c), transparent: true, depthWrite: false, opacity: 0 })); m.userData.w = w; m.userData.h = h; m.scale.set(w, h, 1); scene.add(m); return m; };
+  const place = (m, x, y) => { m.position.set(x + m.userData.w / 2, -(y + m.userData.h / 2), 0); };
+  function label(parts, h, base) {
+    const w = Math.ceil(parts.reduce((s, p) => s + textW(p.font, p.t, p.ls || 0), 0)) + 4;
+    const [c, g] = makeCanvas(w, h); let x = 2;
+    for (const p of parts) { setFont(g, p.font, p.ls || 0); g.fillStyle = p.color || '#ededeb'; g.fillText(p.t, x, base); x += textW(p.font, p.t, p.ls || 0); }
+    return textMesh(c, w, h);
+  }
+
+  const tileFrag = `
+    uniform sampler2D uTex; uniform vec4 uCover; uniform float uReveal, uMix, uTime, uAlpha;
+    varying vec2 vUv;
+    vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
+    vec3 media(vec2 uv){ vec2 c = (uv - 0.5) / (1.0 + 0.06 * uMix); c = c * uCover.xy + 0.5; return texture2D(uTex, c).rgb * (1.0 + 0.06 * uMix); }
+    void main(){
+      float sweep = fract(uTime * 0.6);
+      float sh = smoothstep(0.18, 0.0, abs((vUv.x + vUv.y) * 0.5 - sweep)) * 0.035;
+      vec3 sk = lin(vec3(0.085 + sh));
+      vec3 col = mix(sk, media(vUv), uReveal);
+      gl_FragColor = vec4(col, uAlpha);
+    }`;
+  const chipFrag = `
+    uniform sampler2D uTex, uLabel; uniform vec4 uCover; uniform vec2 uOrigin, uSize, uRad, uPx; uniform float uReveal, uMix, uAlpha;
+    varying vec2 vUv;
+    vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
+    vec3 media(vec2 uv){ vec2 c = (uv - 0.5) / (1.0 + 0.06 * uMix); c = c * uCover.xy + 0.5; return texture2D(uTex, c).rgb; }
+    void main(){
+      vec2 tuv = uOrigin + vUv * uSize; vec3 acc = vec3(0.0);
+      for (int i = 0; i < 32; i++) { float fi = float(i); float r = sqrt((fi + 0.5) / 32.0); float a = fi * 2.39996323;
+        acc += media(clamp(tuv + vec2(cos(a), sin(a)) * r * uRad, 0.001, 0.999)); }
+      vec3 blur = mix(lin(vec3(0.085)), acc / 32.0, uReveal);
+      vec3 col = mix(blur, lin(vec3(0.05)), 0.45);
+      vec4 lab = texture2D(uLabel, vUv); col = mix(col, lab.rgb, lab.a);
+      vec2 p = (vUv - 0.5) * uPx; vec2 q = abs(p) - uPx * 0.5 + 4.0; float d = length(max(q, 0.0)) - 4.0;
+      gl_FragColor = vec4(col, uAlpha * clamp(0.5 - d, 0.0, 1.0));
+    }`;
+
+  const tiles = PROJECTS.map((item, i) => {
+    const u = { uTex: { value: null }, uCover: { value: new THREE.Vector4(1, 1, 0, 0) }, uReveal: { value: 0 }, uMix: { value: 0 }, uTime: { value: 0 }, uAlpha: { value: 0 } };
+    const mesh = new THREE.Mesh(plane, new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERT, fragmentShader: tileFrag, transparent: true, depthWrite: false })); scene.add(mesh);
+    const chipText = `${String(i + 1).padStart(2, '0')}  ${item.category}`; const cf = `500 12px ${SANS}`;
+    const cw = Math.ceil(textW(cf, chipText)) + 16, ch = 22; const [lc, lg] = makeCanvas(cw, ch);
+    setFont(lg, cf); lg.fillStyle = '#ededeb'; lg.fillText(chipText, 8, 15);
+    const cu = { uTex: u.uTex, uCover: u.uCover, uReveal: u.uReveal, uMix: u.uMix, uAlpha: u.uAlpha, uLabel: { value: canvasTex(lc) }, uOrigin: { value: new THREE.Vector2() }, uSize: { value: new THREE.Vector2() }, uRad: { value: new THREE.Vector2() }, uPx: { value: new THREE.Vector2(cw, ch) } };
+    const chip = new THREE.Mesh(plane, new THREE.ShaderMaterial({ uniforms: cu, vertexShader: VERT, fragmentShader: chipFrag, transparent: true, depthWrite: false })); chip.renderOrder = 2; scene.add(chip);
+    const title = label([{ t: item.title, font: `500 12px ${SANS}` }], 16, 12);
+    const cat = label([{ t: `${item.category}, ${item.year}`, font: `400 13px ${SERIF}`, color: '#8a8a88' }], 18, 13);
+    return { item, i, u, cu, mesh, chip, cw, ch, title, cat, rise: 60, x: 0, y: 0, w: 1, h: 1, loading: false, mixTo: 0 };
+  });
+
+  const headFonts = [`500 16px ${SANS}`, `400 17px ${SERIF}`];
+  const headA = 'A Curated Selection of ', headB = 'Data, AI and Product Work';
+  let headMesh = null, headProg = reduced ? 1 : 0, headRand = [];
+  const footer = [];
+  const S = { vw: 1, vh: 1, pageH: 1, scroll: 0, target: 0, vel: 0 };
+
+  function drawHead() {
+    const phone = S.vw <= 640; const lines = phone ? [[headA + 'Data,', ''], ['', 'AI and Product Work']] : [[headA, headB]];
+    const glyphs = '.:·,;_'; let k = 0; const total = (headA + headB).length;
+    const scr = s => [...s].map(ch => { const idx = k++; if (ch === ' ') return ch; const r = headRand[idx] ?? 0; return headProg >= .7 * (idx / total) + .3 * r ? ch : glyphs[(Math.random() * glyphs.length) | 0]; }).join('');
+    const w = S.vw, h = lines.length * 20 + 8; const [c, g] = makeCanvas(w, h);
+    lines.forEach(([a, b], li) => {
+      const wa = textW(headFonts[0], a, -.16), wb = textW(headFonts[1], b); let x = (w - wa - wb) / 2; const y = 15 + li * 20;
+      g.fillStyle = '#ededeb'; setFont(g, headFonts[0], -.16); g.fillText(scr(a), x, y); x += wa; setFont(g, headFonts[1]); g.fillText(scr(b), x, y);
+    });
+    if (headMesh && headMesh.userData.h === h && headMesh.userData.w === w) { const m = headMesh.material.map; m.image = c; m.needsUpdate = true; }
+    else { if (headMesh) { scene.remove(headMesh); headMesh.material.map.dispose(); } headMesh = textMesh(c, w, h); headMesh.material.opacity = entered ? 1 : 0; }
+    place(headMesh, 0, 200); return h;
+  }
+
+  function layout() {
+    S.vw = innerWidth; S.vh = innerHeight; renderer.setSize(S.vw, S.vh, false); rt.setSize(S.vw * DPR, S.vh * DPR);
+    camera.aspect = S.vw / S.vh; camera.updateProjectionMatrix();
+    const cols = S.vw > 1024 ? 3 : S.vw > 640 ? 2 : 1;
+    const tw = (S.vw - 16 - (cols - 1) * 8) / cols, th = tw * 9 / 16;
+    const hh = drawHead(); const top = 200 + hh + 80; const rowH = th + 12 + 16 + 6 + 18 + 40;
+    tiles.forEach(t => {
+      const col = t.i % cols, row = Math.floor(t.i / cols); t.col = col; t.row = row;
+      t.x = 8 + col * (tw + 8); t.y = top + row * rowH; t.w = tw; t.h = th;
+      t.mesh.scale.set(tw, th, 1); t.chip.scale.set(t.cw, t.ch, 1);
+      t.cu.uOrigin.value.set(8 / tw, 1 - (8 + t.ch) / th); t.cu.uSize.value.set(t.cw / tw, t.ch / th); t.cu.uRad.value.set(40 / tw, 40 / th);
+      fitCover(t);
+    });
+    const rows = Math.ceil(tiles.length / cols); const fy = top + rows * rowH - 40 + 240;
+    footer.forEach(m => { scene.remove(m); m.material.map.dispose(); }); footer.length = 0;
+    const ff = { font: `400 13px ${SERIF}`, color: '#8a8a88' };
+    if (S.vw <= 640) { const a = label([{ ...ff, t: SITE.name }], 18, 13), b = label([{ ...ff, t: 'Index 2025–2026' }], 18, 13); place(a, 8, fy); place(b, S.vw - 8 - b.userData.w, fy); footer.push(a, b); }
+    else { const a = label([{ ...ff, t: `${SITE.name} — Index 2025–2026` }], 18, 13); place(a, (S.vw - a.userData.w) / 2, fy); footer.push(a); }
+    footer.forEach(m => { m.material.opacity = entered ? 1 : 0; });
+    S.pageH = fy + 18 + 110; S.target = clamp(S.target, 0, Math.max(0, S.pageH - S.vh)); S.scroll = clamp(S.scroll, 0, Math.max(0, S.pageH - S.vh));
+  }
+  function fitCover(t) {
+    const a = t.aspect || 16 / 9, A = 16 / 9;
+    if (a > A) t.u.uCover.value.set(A / a, 1, 0, 0); else t.u.uCover.value.set(1, a / A, 0, 0);
+  }
+
+  /* ---- entrance ---- */
+  let entered = false;
+  function enter() {
+    entered = true;
+    const txt = [headMesh, ...footer].map(m => m.material);
+    gsap.to(txt, { opacity: 1, duration: .3 });
+    if (!reduced) { headRand = [...(headA + headB)].map(() => Math.random()); const o = { p: 0 }; gsap.to(o, { p: 1, duration: 1.1, ease: 'power2.out', onUpdate: () => { headProg = o.p; drawHead(); }, onComplete: () => { headProg = 1; drawHead(); } }); }
+    tiles.forEach(t => {
+      const d = reduced ? 0 : .35 + .08 * t.col + .06 * t.row;
+      gsap.to(t.u.uAlpha, { value: 1, duration: reduced ? 0 : .9, ease: 'power2.out', delay: d });
+      gsap.to([t.title.material, t.cat.material], { opacity: 1, duration: reduced ? 0 : .9, ease: 'power2.out', delay: d });
+      gsap.to(t, { rise: 0, duration: reduced ? 0 : 1.2, ease: 'expo.out', delay: d });
+    });
+  }
+
+  /* ---- loading ---- */
+  function maybeLoad(t) {
+    if (t.loading) return;
+    const top = S.scroll - .6 * S.vh, bottom = S.scroll + S.vh + 1.6 * S.vh;
+    if (t.y + t.h < top || t.y > bottom) return;
+    t.loading = true;
+    itemTexture(t.item).then(tex => { t.u.uTex.value = tex; t.aspect = tex.userData.aspect; fitCover(t); gsap.to(t.u.uReveal, { value: 1, duration: .8, ease: 'power2.out' }); });
+  }
+
+  /* ---- input ---- */
+  const bubble = $('.view-bubble');
+  const bx = gsap.quickTo(bubble, 'x', { duration: .5, ease: 'power3.out' }), by = gsap.quickTo(bubble, 'y', { duration: .5, ease: 'power3.out' });
+  let bubbleOn = false; const setBubble = on => { if (on === bubbleOn) return; bubbleOn = on; gsap.to(bubble, on ? { scale: 1, opacity: 1, duration: .75, ease: 'power4.out' } : { scale: .6, opacity: 0, duration: .6, ease: 'power4.out' }); };
+  const ptr = { x: -1, y: -1, inside: false, down: false, sx: 0, sy: 0, ly: 0, path: 0, touch: false };
+  const tileAt = (x, y) => tiles.find(t => x >= t.x && x <= t.x + t.w && y + S.scroll >= t.y && y + S.scroll <= t.y + t.h);
+  canvas.addEventListener('wheel', e => { e.preventDefault(); S.target = clamp(S.target + e.deltaY, 0, Math.max(0, S.pageH - S.vh)); }, { passive: false });
+  canvas.addEventListener('pointerdown', e => { Object.assign(ptr, { down: true, sx: e.clientX, sy: e.clientY, ly: e.clientY, path: 0, touch: e.pointerType !== 'mouse' }); S.vel = 0; });
+  canvas.addEventListener('pointermove', e => {
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.inside = true; bx(e.clientX); by(e.clientY);
+    if (ptr.down) { const dy = e.clientY - ptr.ly; ptr.ly = e.clientY; ptr.path += Math.abs(dy) + Math.abs(e.movementX || 0);
+      if (ptr.touch) { S.target = clamp(S.target - dy, 0, Math.max(0, S.pageH - S.vh)); S.vel = -dy; } }
+  });
+  const up = e => {
+    if (!ptr.down) return; ptr.down = false;
+    if (Math.hypot(e.clientX - ptr.sx, e.clientY - ptr.sy) < 6 && ptr.path < 10) { const t = tileAt(e.clientX, e.clientY); if (t) openLightbox(t.item); }
+  };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', () => { ptr.down = false; });
+  canvas.addEventListener('pointerleave', () => { ptr.inside = false; });
+
+  /* ---- frame ---- */
+  const clock = new THREE.Clock();
+  function frame() {
+    const time = clock.getElapsedTime(); const max = Math.max(0, S.pageH - S.vh);
+    if (!ptr.down && Math.abs(S.vel) > .1) { S.target = clamp(S.target + S.vel, 0, max); S.vel *= .95; }
+    S.scroll += (S.target - S.scroll) * .12; S.scroll = clamp(S.scroll, 0, max);
+    const dist = (S.vh / 2) / Math.tan(17.5 * DEG);
+    camera.position.set(S.vw / 2, -S.vh / 2 - S.scroll, dist); camera.lookAt(S.vw / 2, -S.vh / 2 - S.scroll, 0); camera.near = dist * .1; camera.far = dist * 4; camera.updateProjectionMatrix();
+    const desktop = !isTouch && S.vw > 1024;
+    let active = null;
+    if (desktop) { active = ptr.inside && !lbOpen ? tileAt(ptr.x, ptr.y) : null; setBubble(!!active); canvas.style.cursor = active ? 'pointer' : 'default'; }
+    else { let best = 1e9; const cy = S.scroll + S.vh / 2; tiles.forEach(t => { const d = Math.abs(t.y + t.h / 2 - cy); if (d < best) { best = d; active = t; } }); }
+    for (const t of tiles) {
+      maybeLoad(t);
+      const to = t === active ? 1 : 0; if (to !== t.mixTo) { t.mixTo = to; gsap.to(t.u.uMix, { value: to, duration: .45, ease: 'power2.out', overwrite: true }); }
+      t.u.uTime.value = time;
+      t.mesh.scale.set(t.w, t.h, 1); t.mesh.position.set(t.x + t.w / 2, -(t.y + t.rise + t.h / 2), 0);
+      t.chip.position.set(t.x + 8 + t.cw / 2, -(t.y + t.rise + 8 + t.ch / 2), .1);
+      place(t.title, t.x, t.y + t.rise + t.h + 12); place(t.cat, t.x, t.y + t.rise + t.h + 12 + 16 + 4);
+    }
+    renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+  }
+  layout();
+  let raf = 0; const loop = () => { raf = requestAnimationFrame(loop); frame(); };
+  addEventListener('resize', layout);
+  return {
+    start() { layout(); if (!entered) enter(); cancelAnimationFrame(raf); loop(); },
+    stop() { cancelAnimationFrame(raf); setBubble(false); }
+  };
+}
+
+/* =========================================================
+   View 3 — About (chrome bot + magnetic horizontal track)
+   ========================================================= */
+const INK = '#ededeb', MUTE = '#8a8a88';
+function aboutBlocks(phone, vw) {
+  const maxW = phone ? Math.min(vw - 56, 300) : 320;
+  const F = { head: `500 12px ${SANS}`, body: `300 22px ${SERIF}`, list: `400 18px ${SERIF}`, num: `300 72px ${SERIF}`, ch: `300 19px ${SERIF}`, stat: `400 18px ${SANS}`, title: `400 26px ${SERIF}`, small: `300 18px ${SERIF}`, foot: `400 12px ${SANS}` };
+  const qs = phone ? 30 : 40; const qf = `italic 300 ${qs}px ${SERIF}`;
+  const head = t => ({ t, font: F.head, color: MUTE, h: 16 });
+  const para = (text, font, step, w, mt, color = INK) => wrap(font, text, w).map((t, i) => ({ t, font, color, h: step, mt: i ? 0 : mt }));
+  const P = (h, text) => [head(h), ...para(text, F.body, 29, maxW, 12)];
+  const LIST = (h, items, links) => [head(h), ...items.map((t, i) => ({ t, font: F.list, color: INK, h: 22, mt: i ? 7 : 12, link: links && links[i] }))];
+  const CH = (h, num, title, text) => [head(h), { t: num, font: F.num, color: INK, h: 80, mt: 4 }, ...(title ? para(title, `400 22px ${SERIF}`, 28, Math.min(maxW, 300), 2) : []), ...para(text, F.ch, 26, Math.min(maxW, 300), 8)];
+  const Q = (text, cite) => [...para(text, qf, Math.round(qs * 1.12), phone ? maxW : 440, 0), { ...head(cite), mt: 14 }];
+  const STATS = (h, rows) => [head(h), ...rows.map((t, i) => ({ t, font: F.stat, color: INK, h: 22, mt: i ? 9 : 12 }))];
+  const LINKS = (h, rows) => [head(h), ...rows.map(([t, link], i) => ({ t, font: F.body, color: link ? INK : MUTE, h: 30, mt: i ? 4 : 12, link }))];
+  const BUILD = (h, title, text, foot) => [head(h), ...para(title, F.title, 32, maxW, 10), ...para(text, F.small, 25, maxW, 8), ...para(foot, F.foot, 16, maxW, 10, MUTE)];
+  const lab = PROJECTS.filter(p => p.group === 'Data Lab'), building = PROJECTS.filter(p => p.group === 'Currently building'), main = PROJECTS.filter(p => p.group === 'Projects');
+  return [
+    P('Aspiring Data Scientist & Business Analyst', SITE.hero),
+    P('About me', ABOUT_PARAS[0]),
+    P('Founder', ABOUT_PARAS[1]),
+    P('Experience', ABOUT_PARAS[2]),
+    P('Research & teaching', ABOUT_PARAS[3]),
+    CH('Part One  ·  Goal', 'I', '', ABOUT_PARAS[4]),
+    STATS('At a glance', FACTS.map(([k, v]) => `${k}  ${v}`)),
+    ...SKILLS.map(([h, items]) => LIST(h, items)),
+    ...SERVICES.map(([t, text], i) => CH(`What I do  ·  0${i + 1}`, ['II', 'III', 'IV', 'V', 'VI'][i], t, text)),
+    Q('“Let’s turn data into impact.”', `— ${SITE.name}`),
+    LIST('Projects', main.map(p => `${p.title} →`), main.map(() => '#projects')),
+    P('Currently building', BUILDING_INTRO),
+    ...building.map(b => BUILD(`${b.year}  ·  ${b.category}`, b.title, b.desc, b.tags.join(' · '))),
+    P('The data lab', LAB_INTRO),
+    LIST('Data lab builds', lab.map(p => `${p.title} →`), lab.map(() => '#projects')),
+    ...EXPERIENCE.map(([role, period, text]) => BUILD(period, role, text, '')),
+    LIST('Certifications', CERTS),
+    LIST('Activities', ACTIVITIES),
+    P('Interests', CONTACT_INTRO),
+    Q('“' + CONTACT_OPEN + '”', '— Open to opportunities'),
+    LINKS('Contact', [[`${SITE.email} →`, 'mailto:' + SITE.email], [`${SITE.phone} →`, 'tel:' + SITE.tel], ['LinkedIn ↗', SITE.linkedin], ['silenthelp.org ↗', SITE.website], ['Download résumé ↗', SITE.resume], ['See all projects →', '#projects'], ['Aurora, Illinois', null], ['© 2026 Abhinav Allani', null]])
+  ].map(rows => rows.filter(r => r.t));
+}
+
+function About(el) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(DPR); renderer.setClearColor(0x0c0c0d, 1); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
+  const canvas = renderer.domElement; $('.stage', el).appendChild(canvas);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0c0c0d);
+  const camera = new THREE.PerspectiveCamera(45, 1, .1, 100); camera.position.z = 13;
+  const rtBG = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType });
+  let vw = 1, vh = 1, phone = false, K = 1;
+  const worldPerPx = z => 2 * (13 - z) * Math.tan(22.5 * DEG) / vh;
+
+  /* ---- environment: small black room with emissive panels ---- */
+  const room = new THREE.Scene(); room.background = new THREE.Color(0x0a0a0b);
+  const panel = (w, h, k, pos, rot, look) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide })); m.position.set(...pos); if (rot) m.rotation.set(...rot); if (look) m.lookAt(0, 0, 0); room.add(m); };
+  panel(14, 5, 1.1, [0, 6, 0], [Math.PI / 2, 0, 0]);
+  panel(3.2, 10, 1.0, [-6, 0, 0], [0, Math.PI / 2, 0]);
+  panel(2.4, 10, .85, [6, 0, 0], [0, -Math.PI / 2, 0]);
+  panel(12, 2.2, .6, [0, -1.5, -6], [0, 0, 0]);
+  panel(5, 4, .8, [3, 2.5, 6], null, true);
+  panel(14, 6, .22, [0, -6, 0], [-Math.PI / 2, 0, 0]);
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(room, .04).texture; pm.dispose();
+
+  /* ---- bot ---- */
+  const U = { uReveal: { value: 0 }, uTime: { value: 0 }, uBotInv: { value: new THREE.Matrix4() }, uMinY: { value: -1 }, uMaxY: { value: 1 }, uHit: { value: new THREE.Vector3(0, 0, 99) }, uHover: { value: 0 }, uBlue: { value: new THREE.Color(0x1621ff) }, uTint: { value: new THREE.Color(0x8fa0ff) } };
+  const NOISE = `float bhash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float bnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(bhash(i), bhash(i + vec2(1.0, 0.0)), f.x), mix(bhash(i + vec2(0.0, 1.0)), bhash(i + vec2(1.0, 1.0)), f.x), f.y); }`;
+  const inject = mat => {
+    mat.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, U);
+      sh.vertexShader = 'uniform mat4 uBotInv;\nvarying vec3 vBot;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vBot = (uBotInv * modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = 'uniform float uReveal, uTime, uMinY, uMaxY, uHover;\nuniform vec3 uHit, uBlue, uTint;\nvarying vec3 vBot;\n' + NOISE +
+        '\nfloat botFront(){ const float band = 0.97; return mix(uMinY - band, uMaxY + 0.25 * band, uReveal) + (bnoise(vBot.xz * 1.7 + vec2(uTime * 0.5, -uTime * 0.35)) - 0.5) * 0.95 * (1.0 - uReveal); }\n' +
+        sh.fragmentShader.replace('void main() {', 'void main() {\n float bFront = botFront(); if (vBot.y > bFront) discard;')
+          .replace('#include <tonemapping_fragment>', `{
+            float k = 1.0 - clamp((bFront - vBot.y) / 0.97, 0.0, 1.0); k *= 1.0 - smoothstep(0.9, 1.0, uReveal);
+            vec3 liquid = gl_FragColor.rgb * 1.3 + uTint * 0.35;
+            gl_FragColor.rgb = mix(gl_FragColor.rgb, liquid, k * 0.85);
+            gl_FragColor.rgb += uBlue * pow(k, 3.0) * 1.4 * (0.7 + 0.3 * sin(uTime * 7.0 + vBot.x * 9.0));
+            float g = pow(1.0 - smoothstep(0.0, 1.09 + 0.262, distance(vBot, uHit)), 3.0);
+            gl_FragColor.rgb += uBlue * g * 0.4 * uHover;
+          }
+          #include <tonemapping_fragment>`);
+    };
+    return mat;
+  };
+  const chrome = inject(new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: .07 }));
+  const dark = inject(new THREE.MeshPhysicalMaterial({ color: 0x040405, metalness: .3, roughness: .12, clearcoat: 1, clearcoatRoughness: .04 }));
+  const eyeMat = inject(new THREE.MeshBasicMaterial({ color: 0xf2f2ee }));
+  const parts = new THREE.Group();
+  const head = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), chrome); head.scale.set(1.1, 1, .98); parts.add(head);
+  const visor = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 32, Math.PI / 2 - 1.02, 2.04, Math.PI / 2 - .5, 1.0), dark); visor.scale.set(1.1 * 1.015, 1.015, .98 * 1.015); parts.add(visor);
+  const eyes = [-1, 1].map(s => {
+    const e = new THREE.Mesh(new THREE.CapsuleGeometry(.075, .2, 6, 16), eyeMat);
+    const x = .3 * s, y = .03, z = .98 * 1.015 * Math.sqrt(1 - (x / 1.1165) ** 2 - (y / 1.015) ** 2);
+    e.position.set(x, y, z); e.scale.z = .45; parts.add(e); return e;
+  });
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(.022, .03, .42, 16), chrome); stem.position.y = 1.15; parts.add(stem);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(.095, 24, 16), chrome); ball.position.y = 1.38; parts.add(ball);
+  [-1, 1].forEach(s => {
+    const ear = new THREE.Mesh(new THREE.TorusGeometry(.2, .065, 16, 48), chrome); ear.position.x = 1.1 * s; ear.rotation.y = Math.PI / 2; parts.add(ear);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .07, 32), dark); cap.position.x = 1.1 * s; cap.rotation.z = Math.PI / 2; parts.add(cap);
+  });
+  const haloTilt = new THREE.Group(); haloTilt.position.y = -1.28; haloTilt.rotation.x = .92 * Math.PI / 2; parts.add(haloTilt);
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(.78, .05, 16, 96), chrome); haloTilt.add(halo);
+  const box = new THREE.Box3().setFromObject(parts), bc = box.getCenter(new THREE.Vector3()), bs = box.getSize(new THREE.Vector3());
+  parts.position.sub(bc); U.uMinY.value = -bs.y / 2; U.uMaxY.value = bs.y / 2;
+  const botRot = new THREE.Group(); botRot.add(parts);
+  const botRoot = new THREE.Group(); botRoot.add(botRot); botRoot.position.z = -1; scene.add(botRoot);
+  const botMeshes = []; parts.traverse(o => { if (o.isMesh) botMeshes.push(o); });
+
+  /* ---- burst lens disc ---- */
+  const discU = { tBG: { value: rtBG.texture }, uRes: { value: new THREE.Vector2(1, 1) }, uCenter: { value: new THREE.Vector2() }, uRadius: { value: 1 }, uDis: { value: 0 }, uCol: { value: new THREE.Color(0x252ba7) } };
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 128), new THREE.ShaderMaterial({
+    uniforms: discU, transparent: true, depthWrite: false, vertexShader: VERT,
+    fragmentShader: `
+      uniform sampler2D tBG; uniform vec2 uRes, uCenter; uniform float uRadius, uDis; uniform vec3 uCol;
+      float gs(float x, float s){ return exp(-x * x / (2.0 * s * s)); }
+      void main(){
+        vec2 p = gl_FragCoord.xy - uCenter; float len = length(p); float nd = len / uRadius;
+        if (nd > 1.0) discard;
+        vec2 dir = len > 0.0 ? p / len : vec2(0.0);
+        float dist = 1.0 - smoothstep(0.0, 0.8, uDis);
+        float r = nd - 0.5 * 0.30 * nd * nd * nd * dist;
+        r -= 0.2344 * smoothstep(0.85, 1.0, nd) * dist;
+        float disp = 1.64 * 0.004 * smoothstep(0.6, 1.0, nd) * dist * 12.0;
+        vec3 acc = vec3(0.0), ws = vec3(0.0);
+        for (int i = 0; i < 8; i++) {
+          float s = float(i) / 7.0; vec3 w = vec3(gs(s - 0.15, 0.2), gs(s - 0.5, 0.2), gs(s - 0.85, 0.2));
+          float rr = max(r + (s - 0.5) * disp, 0.0);
+          acc += texture2D(tBG, clamp((uCenter + dir * rr * uRadius) / uRes, 0.0, 1.0)).rgb * w; ws += w;
+        }
+        vec3 col = acc / ws;
+        float L = 1.0 - smoothstep(0.0, 0.6, uDis);
+        float nova = gs(nd, 4.0 * 11.0 * 0.003) * 0.285 * 11.0 / 17.0 * 1.15;
+        float ring = gs(nd - 0.49, 0.04) * 0.9 * 11.0 / 17.0 * 1.8 + gs(nd - 0.49, 0.22) * 0.18;
+        float rim = gs(nd - 0.483, 0.004) * 0.7;
+        float edge = gs(nd - 0.478, 0.03) * 1.053 * 0.6;
+        col += (vec3(nova + rim) + uCol * (ring + edge)) * L;
+        float a = (1.0 - smoothstep(0.8, 1.0, uDis)) * smoothstep(1.0, 0.98, nd);
+        gl_FragColor = vec4(col, a);
+        #include <colorspace_fragment>
+      }`
+  }));
+  disc.position.z = -7.95; disc.visible = false; disc.renderOrder = 5; scene.add(disc);
+
+  /* ---- text layer ---- */
+  const textGroup = new THREE.Group(); textGroup.position.z = -8; scene.add(textGroup);
+  const planeGeo = new THREE.PlaneGeometry(1, 1);
+  let rows = [], blocks = [], headMesh = null, subA = null, subB = null, L = 1;
+  const S = { off: 0, target: 0, vel: 0, scrolled: false };
+  function rowCanvas(r) {
+    const size = parseFloat(r.font.match(/(\d+)px/)[1]); const ls = r.ls || 0;
+    const w = Math.ceil(textW(r.font, r.t, ls)) + 8; const [c, g] = makeCanvas(w, r.h, renderer.getPixelRatio());
+    setFont(g, r.font, ls); g.fillStyle = r.color; g.textBaseline = 'alphabetic'; g.fillText(r.t, 4, Math.round(r.h / 2 + size * .33));
+    return [c, w];
+  }
+  const meshFor = (c, w, h) => { const m = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ map: canvasTex(c), transparent: true, depthWrite: false })); m.scale.set(w * K, h * K, 1); textGroup.add(m); return m; };
+  function buildText() {
+    textGroup.children.slice().forEach(m => { textGroup.remove(m); m.material.map.dispose(); m.material.dispose(); });
+    rows = []; blocks = [];
+    // headline
+    const lines = ['Hi, I’m Abhinav Allani —', 'turning data into insights and', 'tools that support better decisions.'];
+    let size = phone ? 44 : 75; let hl = lines;
+    if (vw <= 1024) {
+      const maxW = vw - 48; const words = lines.join(' ').split(' ');
+      const widest = () => Math.max(...words.map(w => textW(`300 ${size}px ${SERIF}`, w, -size * .01)));
+      while (size > 28 && widest() > maxW) size -= 2;
+      hl = wrap(`300 ${size}px ${SERIF}`, lines.join(' '), maxW, -size * .01);
+    }
+    const lh = size * 1.18, subSize = phone ? 12 : 14;
+    const hh = hl.length * lh;
+    const [hc, hg] = makeCanvas(vw, hh + 20, renderer.getPixelRatio()); setFont(hg, `300 ${size}px ${SERIF}`, -size * .01); hg.fillStyle = INK; hg.textAlign = 'center';
+    hl.forEach((l, i) => hg.fillText(l, vw / 2, 10 + i * lh + lh * .78));
+    headMesh = meshFor(hc, vw, hh + 20); headMesh.userData = { cx: 0, cy: 0 };
+    // sub line split so the school name can dim on hover
+    const subFont = `500 ${subSize}px ${SANS}`; const a = 'Currently at ', b = 'Metea Valley High School';
+    const wa = textW(subFont, a), wb = textW(subFont, b); const sy = -(hh / 2) - 56 - subSize * .7;
+    const [ca, wa2] = rowCanvas({ t: a, font: subFont, color: INK, h: subSize * 1.6 }); subA = meshFor(ca, wa2, subSize * 1.6); subA.userData = { cx: -(wa + wb) / 2 + wa2 / 2 - 4, cy: sy };
+    const [cb, wb2] = rowCanvas({ t: b, font: subFont, color: INK, h: subSize * 1.6 }); subB = meshFor(cb, wb2, subSize * 1.6); subB.userData = { cx: -(wa + wb) / 2 + wa + wb2 / 2 - 4, cy: sy, w: wb, h: subSize * 1.6, dim: 1 };
+    // blocks along the track
+    const defs = aboutBlocks(phone, vw); let x = vw / 2 + (phone ? 70 : 200); const gapY = phone ? 64 : 78;
+    defs.forEach((def, bi) => {
+      let y = 0; const top = bi % 2 === 0; const brs = [];
+      def.forEach(r => { y += r.mt || 0; const [c, w] = rowCanvas(r); const m = meshFor(c, w, r.h); const row = { ...r, y, tw: textW(r.font, r.t, r.ls || 0), cw: w, mesh: m, shift: 0, dim: 1 }; brs.push(row); y += r.h; });
+      const bh = y, bw = Math.max(...brs.map(r => r.tw));
+      const blockTop = top ? gapY + bh : -gapY;
+      brs.forEach(r => { r.cy = blockTop - r.y - r.h / 2; r.top = top; });
+      const block = { x, w: bw, h: bh, top, rows: top ? brs.slice().reverse() : brs };
+      blocks.push(block); rows.push(...brs);
+      x += phone ? Math.max(.62 * bw, 150) + 60 : Math.max(.62 * bw, 200) + 90;
+    });
+    const last = blocks[blocks.length - 1]; L = last.x + last.w + (phone ? 140 : 260) + vw / 2;
+  }
+  const wrapX = x => ((x + L / 2) % L + L) % L - L / 2;
+
+  function layout() {
+    vw = innerWidth; vh = innerHeight; phone = vw <= 640;
+    renderer.setSize(vw, vh, false); rtBG.setSize(vw * DPR, vh * DPR);
+    camera.aspect = vw / vh; camera.updateProjectionMatrix();
+    K = worldPerPx(-8);
+    const f = vw <= 1024 ? .85 : vw <= 1440 ? .9 : 1; const s = 200 * f * worldPerPx(-1) / bs.y; botRoot.scale.setScalar(s);
+    discU.uRes.value.set(vw * DPR, vh * DPR); discU.uCenter.value.set(vw / 2 * DPR, vh / 2 * DPR);
+    buildText();
+  }
+
+  /* ---- state ---- */
+  const B = { rot: new THREE.Vector3(), target: new THREE.Vector3(isTouch ? 0 : -.62, isTouch ? 0 : .59, isTouch ? 0 : .2), react: new THREE.Vector3(), shake: 0, phase: 0, floatY: 0, speed: 1, amp: 1, sleepMix: 0, sleeping: false, hover: 0, burst: false, hitAlt: 0, frozen: false, moved: false };
+  const sleepT = new THREE.Vector3(.42, 0, .12);
+  let lastInput = performance.now(), firstVisit = true;
+  function shake() { gsap.timeline().to(B, { shake: .22, duration: .09 }).to(B, { shake: -.18, duration: .12 }).to(B, { shake: .10, duration: .11 }).to(B, { shake: 0, duration: .18 }); }
+  function blink() {
+    if (!B.sleeping) gsap.timeline().to(eyes.map(e => e.scale), { y: .1, duration: .09, ease: 'power2.in' }).to(eyes.map(e => e.scale), { y: 1, duration: .09, ease: 'power2.out' });
+    gsap.delayedCall(3 + Math.random() * 2, blink);
+  }
+  blink();
+  function sleep() {
+    B.sleeping = true;
+    gsap.to(eyes.map(e => e.scale), { y: .2, duration: 1.1, ease: 'power2.inOut' });
+    gsap.to(B, { sleepMix: 1, duration: 1.4, ease: 'power2.inOut', overwrite: 'auto' });
+    gsap.to(B, { speed: .35, amp: 1.6, duration: 1.6, overwrite: 'auto' });
+  }
+  function wake() {
+    if (!B.sleeping) return; B.sleeping = false;
+    gsap.killTweensOf(eyes.map(e => e.scale)); eyes.forEach(e => { e.scale.y = 1; });
+    gsap.to(B, { sleepMix: 0, speed: 1, amp: 1, duration: .8, overwrite: 'auto' }); shake();
+  }
+  const onInput = () => { lastInput = performance.now(); if (current === 'about') wake(); };
+  ['mousemove', 'wheel', 'pointerdown', 'touchstart', 'keydown'].forEach(t => addEventListener(t, onInput, { passive: true }));
+
+  function burst() {
+    B.burst = true; B.frozen = true; disc.visible = true; discU.uDis.value = 0;
+    const d = { s: 0 }; let dissolving = false;
+    gsap.to(d, { s: 10, duration: 4, ease: 'expo.out', onUpdate: () => {
+      disc.scale.setScalar(Math.max(d.s, .0001));
+      if (d.s > 6.14 && !dissolving) { dissolving = true; gsap.to(discU.uDis, { value: 1, duration: .8975, ease: 'sine.inOut', onComplete: () => { disc.visible = false; B.burst = false; B.frozen = false; } }); }
+    } });
+    const eyesS = eyes.map(e => e.scale);
+    if (B.hitAlt++ % 2 === 0) {
+      gsap.timeline().to(B.react, { x: -.45, y: .18, duration: .16, ease: 'power3.out' }, 0).to(eyesS, { y: .3, duration: .16 }, 0)
+        .to(B.react, { x: 0, y: 0, duration: .9, ease: 'elastic.out(1,.45)' }).to(eyesS, { y: 1, duration: .3 }, '<').add(shake);
+    } else {
+      gsap.timeline().to(B.react, { y: Math.PI * 2, duration: 1.1, ease: 'power3.inOut' }, 0).fromTo(B.react, { z: .25 }, { z: 0, duration: 1.1, ease: 'elastic.out(1,.5)' }, 0)
+        .set(B.react, { y: 0 }).add(shake);
+    }
+  }
+
+  /* ---- input ---- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); const inv = new THREE.Matrix4();
+  const ptr = { x: vw / 2, y: vh / 2, inside: false, down: false, sx: 0, sy: 0, lx: 0, ly: 0, path: 0, touch: false };
+  const hint = $('.a-hint', el);
+  function scrollBy(d) { S.target += d; if (!S.scrolled && Math.abs(d) > 2) { S.scrolled = true; gsap.to(hint, { opacity: 0, duration: .5, overwrite: true }); } }
+  canvas.addEventListener('wheel', e => { e.preventDefault(); scrollBy(Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY); }, { passive: false });
+  canvas.addEventListener('pointerdown', e => { Object.assign(ptr, { down: true, sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, path: 0, touch: e.pointerType !== 'mouse' }); S.vel = 0; try { canvas.setPointerCapture(e.pointerId); } catch {} });
+  canvas.addEventListener('pointermove', e => {
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.inside = true; if (e.pointerType === 'mouse') B.moved = true;
+    if (ptr.down) {
+      const dx = e.clientX - ptr.lx, dy = e.clientY - ptr.ly; ptr.lx = e.clientX; ptr.ly = e.clientY; ptr.path += Math.hypot(dx, dy);
+      if (ptr.touch) { const d = -(Math.abs(dx) > Math.abs(dy) ? dx : dy); scrollBy(d); S.vel = d; }
+    }
+  });
+  const up = e => {
+    if (!ptr.down) return; ptr.down = false;
+    if (Math.hypot(e.clientX - ptr.sx, e.clientY - ptr.sy) < 6 && ptr.path < 10) {
+      const link = linkAt(e.clientX, e.clientY);
+      if (link) { if (link.startsWith('#')) location.hash = link; else if (/^(mailto|tel):/.test(link)) location.href = link; else window.open(link, '_blank', 'noopener'); return; }
+      if (botHit(e.clientX, e.clientY) && U.uReveal.value >= .8 && !B.burst) burst();
+    }
+  };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', () => { ptr.down = false; });
+  canvas.addEventListener('pointerleave', () => { ptr.inside = false; });
+  function botHit(x, y) {
+    ndc.set(x / vw * 2 - 1, -(y / vh) * 2 + 1); ray.setFromCamera(ndc, camera);
+    return ray.intersectObjects(botMeshes, false)[0] || null;
+  }
+  function rowRect(r) {
+    const xl = wrapX(r.block.x - S.off); const cx = vw / 2 + xl, cy = vh / 2 - (r.cy + r.shift / K);
+    return [cx, cy - r.h / 2, cx + r.tw, cy + r.h / 2];
+  }
+  function linkAt(x, y) {
+    for (const r of rows) { if (!r.link) continue; const [a, b, c, d] = rowRect(r); if (x >= a && x <= c && y >= b && y <= d) return r.link; }
+    return null;
+  }
+
+  /* ---- frame ---- */
+  const clock = new THREE.Clock();
+  const Rx0 = 3.4, Ry0 = 4.0543, PAD = .35;
+  let hoverRow = null, hoverSub = false;
+  function frame() {
+    const dt = Math.min(clock.getDelta(), .05), time = clock.elapsedTime; U.uTime.value = time;
+    const ease = 1 - Math.pow(1 - .08, 60 * dt);
+    // track
+    if (!ptr.down && Math.abs(S.vel) > .1) { S.target += S.vel; S.vel *= .95; }
+    S.off += (S.target - S.off) * .12;
+    headMesh.position.set(wrapX(-S.off) * K, headMesh.userData.cy * K, 0);
+    [subA, subB].forEach(m => m.position.set((wrapX(-S.off) + m.userData.cx) * K, m.userData.cy * K, 0));
+    const rx = Rx0 * (phone ? .7875 : 1), ry = Ry0 * (phone ? .7875 : 1);
+    for (const b of blocks) {
+      const bx = wrapX(b.x - S.off); let prev = 0, prevCur = 0, k = 0;
+      for (const r of b.rows) {
+        r.block = b;
+        const x0 = bx, x1 = bx + r.tw; const dpx = x0 <= 0 && x1 >= 0 ? 0 : Math.min(Math.abs(x0), Math.abs(x1)); const d = dpx * K;
+        let need = 0;
+        if (d < rx) { const h = ry * Math.sqrt(1 - (d / rx) ** 2) + PAD; const edge = (r.top ? r.cy - r.h / 2 : -(r.cy + r.h / 2)) * K; need = Math.max(0, h - edge); }
+        need = Math.max(need, prev); prev = need;
+        r.shift += (need * (r.top ? 1 : -1) - r.shift) * Math.max(.1, .14 - .012 * k);
+        if (Math.abs(r.shift) < prevCur) r.shift = prevCur * (r.top ? 1 : -1);
+        prevCur = Math.abs(r.shift); k++;
+        r.mesh.position.set((bx - 4 + r.cw / 2) * K, r.cy * K + r.shift, 0);
+      }
+    }
+    // hover: links + school name
+    if (ptr.inside && !ptr.down) {
+      const link = linkAt(ptr.x, ptr.y); const row = link ? rows.find(r => r.link && (() => { const [a, b, c, d] = rowRect(r); return ptr.x >= a && ptr.x <= c && ptr.y >= b && ptr.y <= d; })()) : null;
+      if (row !== hoverRow) { if (hoverRow) gsap.to(hoverRow.mesh.material, { opacity: 1, duration: .55, ease: 'expo.out' }); if (row) gsap.to(row.mesh.material, { opacity: .5, duration: .55, ease: 'expo.out' }); hoverRow = row; }
+      const sx = vw / 2 + subB.position.x / K - subB.userData.w / 2, sy = vh / 2 - subB.userData.cy;
+      const onSub = ptr.x >= sx && ptr.x <= sx + subB.userData.w && Math.abs(ptr.y - sy) <= subB.userData.h / 2;
+      if (onSub !== hoverSub) { hoverSub = onSub; gsap.to(subB.material, { opacity: onSub ? .5 : 1, duration: .55, ease: 'expo.out' }); }
+      const hit = !row && U.uReveal.value >= .8 ? botHit(ptr.x, ptr.y) : null;
+      if (hit) { inv.copy(botRot.matrixWorld).invert(); U.uHit.value.copy(hit.point).applyMatrix4(inv); }
+      B.hover += ((hit ? 1 : 0) - B.hover) * (hit ? .1 : .05);
+      canvas.style.cursor = row || hit ? 'pointer' : 'default';
+    } else B.hover += (0 - B.hover) * .05;
+    U.uHover.value = B.hover;
+    // bot
+    if (!isTouch && !B.sleeping && U.uReveal.value >= 1 && performance.now() - lastInput > 30000) sleep();
+    if (!B.frozen) {
+      let tx = B.target.x, ty = B.target.y, tz = B.target.z;
+      if (B.moved) { const ox = (ptr.x - vw / 2) / (vw / 2), oy = (ptr.y - vh / 2) / (vh / 2); tx = clamp(oy, -.62, .62); ty = clamp(ox, -.59, .59); tz = .2 * ox; }
+      else if (isTouch) { tx = ty = tz = 0; }
+      tx += (sleepT.x - tx) * B.sleepMix; ty += (sleepT.y - ty) * B.sleepMix; tz += (sleepT.z - tz) * B.sleepMix;
+      B.rot.x += (tx - B.rot.x) * ease; B.rot.y += (ty - B.rot.y) * ease; B.rot.z += (tz - B.rot.z) * ease;
+    }
+    botRot.rotation.set(B.rot.x + B.react.x, B.rot.y + B.react.y + B.shake, B.rot.z + B.react.z);
+    if (!reduced) B.phase += dt * 1.5 * B.speed;
+    const fy = reduced ? 0 : Math.sin(B.phase) * .2 * B.amp * U.uReveal.value;
+    B.floatY += (fy - B.floatY) * ease; botRot.position.y = B.floatY;
+    halo.rotation.z += .35 * dt;
+    botRoot.updateMatrixWorld(true); U.uBotInv.value.copy(botRot.matrixWorld).invert();
+    // render
+    if (B.burst) {
+      discU.uRadius.value = disc.scale.x / K * DPR;
+      botRoot.visible = false; disc.visible = false; renderer.setRenderTarget(rtBG); renderer.render(scene, camera); renderer.setRenderTarget(null);
+      botRoot.visible = true; disc.visible = true;
+    }
+    renderer.render(scene, camera);
+  }
+
+  layout();
+  addEventListener('resize', layout);
+  let raf = 0; const loop = () => { raf = requestAnimationFrame(loop); frame(); };
+  return {
+    start() {
+      layout(); clock.getDelta();
+      gsap.killTweensOf(U.uReveal); U.uReveal.value = reduced ? 1 : 0;
+      if (!reduced) gsap.to(U.uReveal, { value: 1, duration: 3.85, ease: 'power2.out', delay: firstVisit ? 1 : .45 });
+      if (firstVisit && !S.scrolled) gsap.fromTo(hint, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .9, ease: 'expo.out', delay: reduced ? 0 : 1.6 });
+      firstVisit = false; lastInput = performance.now();
+      cancelAnimationFrame(raf); loop();
+    },
+    stop() { cancelAnimationFrame(raf); }
+  };
+}
+
+/* =========================================================
+   Router
+   ========================================================= */
+const VIEWS = { gallery: { el: $('#v-gallery'), make: Gallery }, projects: { el: $('#v-projects'), make: Projects }, about: { el: $('#v-about'), make: About } };
+let current = null, token = 0;
+function updateTabs(name) { $$('.tab').forEach(t => { const on = t.dataset.view === name; t.classList.toggle('on', on); if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); }); }
+async function route() {
+  let name = location.hash.slice(1) || 'gallery'; if (!VIEWS[name]) name = 'gallery';
+  if (name === current) return; const my = ++token; const prev = current; current = name; updateTabs(name); setMenu(false); closeLightbox();
+  if (prev) { const v = VIEWS[prev]; await gsap.to(v.el, { opacity: 0, duration: .35, ease: 'power2.in', overwrite: true }); v.inst.stop(); v.el.style.visibility = 'hidden'; }
+  if (my !== token) return;
+  const v = VIEWS[name]; if (!v.inst) v.inst = v.make(v.el);
+  v.el.style.visibility = 'visible'; v.inst.start(); gsap.to(v.el, { opacity: 1, duration: .5, ease: 'power2.out', overwrite: true });
+  if (name !== 'gallery') showDock();
+}
+
+/* Accessible text version of everything on the canvases */
+function renderSR() {
+  const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
+  $('#content').innerHTML = `<h1>${esc(SITE.name)} — Aspiring ${esc(SITE.role)}</h1><p>${esc(SITE.hero)}</p>
+    <h2>About me</h2>${ABOUT_PARAS.map(p => `<p>${esc(p)}</p>`).join('')}<ul>${li(FACTS.map(([k, v]) => `${k}: ${v}`))}</ul>
+    <h2>Skills</h2>${SKILLS.map(([h, i]) => `<h3>${esc(h)}</h3><ul>${li(i)}</ul>`).join('')}
+    <h2>What I do</h2>${SERVICES.map(([h, t]) => `<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join('')}
+    <h2>Projects</h2>${PROJECTS.map(p => `<article><h3>${esc(p.title)}</h3><p>${esc(p.group)} — ${esc(p.category)}, ${esc(p.year)}</p><p>${esc(p.desc)}</p><ul>${li([...p.details.map(d => d.join(': ')), 'Focus: ' + p.tags.join(', ')])}</ul>${p.links.map(([l, h]) => `<a href="${esc(h)}">${esc(l)}</a>`).join(' ')}</article>`).join('')}
+    <h2>Experience</h2>${EXPERIENCE.map(([r, p, t]) => `<h3>${esc(r)}</h3><p>${esc(p)}</p><p>${esc(t)}</p>`).join('')}
+    <h2>Certifications</h2><ul>${li(CERTS)}</ul><h2>Activities</h2><ul>${li(ACTIVITIES)}</ul>
+    <h2>Let’s turn data into impact.</h2><p>${esc(CONTACT_INTRO)}</p><p>${esc(CONTACT_OPEN)}</p>
+    <ul><li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li><a href="tel:${SITE.tel}">${SITE.phone}</a></li><li><a href="${SITE.linkedin}">LinkedIn</a></li><li><a href="${SITE.website}">silenthelp.org</a></li><li><a href="${SITE.resume}">Résumé (PDF)</a></li></ul>
+    <p>© 2026 Abhinav Allani · Aurora, Illinois · Metea Valley High School</p>`;
+}
+
+renderSR();
+await Promise.all([
+  document.fonts.load(`600 64px ${SANS}`), document.fonts.load(`500 12px ${SANS}`), document.fonts.load(`400 18px ${SANS}`),
+  document.fonts.load(`300 22px ${SERIF}`), document.fonts.load(`400 18px ${SERIF}`), document.fonts.load(`italic 300 40px ${SERIF}`)
+].map(p => p.catch(() => {})));
+await document.fonts.ready;
+addEventListener('hashchange', route);
+route();
 </script>
 </body>
 </html>
