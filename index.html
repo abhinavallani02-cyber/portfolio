@@ -415,6 +415,7 @@ function Gallery(el) {
   const st = { introDone: false, circleRot: 0, spin: 0, spinMul: 1, interacted: false, vel: { x: 0, y: 0 }, ang: { x: 0, y: 0 }, sm: { x: 0, y: 0 }, zoom: null, expand: 0, ov: 0, ovOpen: false };
   const E3 = gsap.parseEase('power3.out');
   const sides = $$('.g-side span', el), count = $('.g-count span', el), hint = $('.g-hint', el), mark = $('.g-mark', el);
+  gsap.set([...sides, count], { y: 0, yPercent: 100 });
 
   function runIntro() {
     planes.forEach(p => { p.mesh.visible = false; });
@@ -458,7 +459,7 @@ function Gallery(el) {
   }
 
   /* ---- caption ---- */
-  const capIn = $('.g-cap .in', el); let capItem = null;
+  const capIn = $('.g-cap .in', el); let capItem = null; gsap.set(capIn, { y: 0, yPercent: 110 });
   function setCaption(item) {
     if (item === capItem) return; capItem = item; gsap.killTweensOf(capIn);
     gsap.to(capIn, { yPercent: -110, duration: .25, ease: 'power2.in', onComplete: () => {
