@@ -359,7 +359,8 @@ function showDock() {
   if (dockShown) return; dockShown = true;
   gsap.fromTo(dock, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'expo.out', onStart: () => { dock.style.pointerEvents = 'auto'; } });
 }
-function setMenu(open) { menu.classList.toggle('open', open); dotBtn.setAttribute('aria-expanded', String(open)); }
+function setMenu(open) { menu.classList.toggle('open', open); menu.inert = !open; dotBtn.setAttribute('aria-expanded', String(open)); }
+menu.inert = true;
 dotBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
 menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('pointerdown', e => { if (!e.target.closest('#menu, .dot')) setMenu(false); });
