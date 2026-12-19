@@ -11,6 +11,7 @@
 <meta property="og:image" content="uploads/hero.jpeg">
 <meta name="twitter:card" content="summary">
 <script src="./support.js"></script>
+<link rel="stylesheet" href="portfolio-updates.css">
 </head>
 <body>
 <x-dc>
@@ -163,12 +164,13 @@
   <section id="projects" style="position: relative; z-index: 10; background: #0C0C0C; border-top-left-radius: clamp(40px, 5vw, 60px); border-top-right-radius: clamp(40px, 5vw, 60px); margin-top: -56px; padding: clamp(80px, 10vw, 128px) 20px clamp(60px, 8vw, 100px);">
     <h2 style="margin: 0 0 clamp(48px, 6vw, 80px); text-align: center; font-weight: 900; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.03em; font-size: clamp(3rem, 12vw, 160px); background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">Projects</h2>
     <div style="max-width: 1400px; margin: 0 auto;">
-      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
-        <div data-card-wrap="" style="height: 85vh; min-height: 660px; display: flex; align-items: flex-start; justify-content: center; position: sticky; top: {{ p.top }};">
+      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+        <div id="{{ p.key }}" data-project="{{ p.key }}" data-card-wrap="" style="height: auto; min-height: 85vh; padding-bottom: 36px; display: flex; align-items: flex-start; justify-content: center; position: sticky; top: {{ p.top }};">
           <div data-card="" style="width: 100%; border-radius: clamp(40px, 5vw, 60px); border: 2px solid #D7E2EA; background: #0C0C0C; padding: clamp(16px, 2.4vw, 32px); transform: scale({{ p.scale }}); transform-origin: top center; transition: transform 0.12s linear;">
             <div style="display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); flex-wrap: wrap; padding-bottom: clamp(16px, 2vw, 28px);">
               <span style="color: #D7E2EA; font-weight: 900; line-height: 0.85; font-size: clamp(2.5rem, 6vw, 96px);">{{ p.num }}</span>
               <div style="display: flex; flex-direction: column; gap: 6px; margin-right: auto;">
+                <sc-if value="{{ p.featured }}"><span class="featured-project">Featured project</span></sc-if>
                 <span style="color: #D7E2EA; opacity: 0.55; font-weight: 300; text-transform: uppercase; letter-spacing: 0.18em; font-size: clamp(0.7rem, 1vw, 0.9rem);">{{ p.category }}</span>
                 <span style="color: #D7E2EA; font-weight: 500; text-transform: uppercase; line-height: 1.1; font-size: clamp(1.1rem, 2.4vw, 2.1rem);">{{ p.name }}</span>
               </div>
@@ -176,7 +178,7 @@
                 <a href="{{ p.href }}" target="_blank" rel="noopener" style="flex: none; border-radius: 999px; border: 2px solid #D7E2EA; color: #D7E2EA; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; padding: 14px 40px; font-size: clamp(0.8rem, 1.1vw, 1rem); transition: background 0.2s ease;" style-hover="background: rgba(215, 226, 234, 0.1);">{{ p.cta }}</a>
               </sc-if>
             </div>
-            <div data-card-grid="" style="display: grid; grid-template-columns: 38% 62%; gap: clamp(10px, 1.4vw, 18px); align-items: stretch;">
+            <div data-card-grid="" style="display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: clamp(10px, 1.4vw, 18px); align-items: stretch;">
               <div style="display: flex; flex-direction: column; gap: clamp(10px, 1.4vw, 18px);">
                 <div style="border-radius: clamp(32px, 4vw, 48px); border: 1px solid rgba(215, 226, 234, 0.25); padding: clamp(20px, 2.4vw, 32px); display: flex; flex-direction: column; gap: 12px; flex: 1;">
                   <span style="color: #D7E2EA; opacity: 0.5; font-weight: 300; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75rem;">Overview</span>
@@ -193,7 +195,7 @@
                   <span style="color: #ffffff; opacity: 0.85; font-weight: 300; line-height: 1.5; font-size: clamp(0.8rem, 1.1vw, 0.95rem);">{{ p.stack }}</span>
                 </div>
               </div>
-              <img data-card-shot="" src="{{ p.shot }}" alt="{{ p.alt }}" loading="lazy" style="width: 100%; height: clamp(320px, 46vh, 560px); object-fit: cover; object-position: {{ p.pos }}; border-radius: clamp(40px, 5vw, 60px); background: #17171a; border: 1px solid rgba(215, 226, 234, 0.25);" />
+              <img data-card-shot="" src="{{ p.shot }}" alt="{{ p.alt }}" loading="lazy" style="width: 100%; height: clamp(320px, 46vh, 560px); object-fit: contain; object-position: center; border-radius: clamp(40px, 5vw, 60px); background: {{ p.shotBg }}; border: 1px solid rgba(215, 226, 234, 0.25);" />
             </div>
           </div>
         </div>
@@ -251,6 +253,27 @@
           </article>
         </sc-for>
       </div>
+    </div>
+  </section>
+
+  <section id="blogs" class="home-blog" aria-labelledby="blogs-title">
+    <div class="home-blog-inner">
+      <header class="home-blog-heading">
+        <div><h2 id="blogs-title">Blogs</h2><p>Notes on data science, finance, business analytics and applied AI.</p></div>
+        <a class="home-blog-link" href="blog/">View all posts <span aria-hidden="true">↗</span></a>
+      </header>
+      <sc-if value="{{ blogLoading }}"><p class="home-blog-status" role="status">Loading notes…</p></sc-if>
+      <sc-if value="{{ blogEmpty }}"><div class="home-blog-empty"><span class="home-blog-icon" aria-hidden="true">↗</span><p>First posts are on the way.</p></div></sc-if>
+      <sc-if value="{{ blogError }}"><p class="home-blog-status" role="status">Notes couldn’t load right now. <a href="blog/">Visit the blog ↗</a></p></sc-if>
+      <div class="home-blog-grid">
+        <sc-for list="{{ blogCards }}" as="b" hint-placeholder-count="0">
+          <a class="home-blog-card" href="{{ b.href }}">
+            <div class="home-blog-art"><sc-if value="{{ b.cover }}"><img src="{{ b.cover }}" alt="" loading="lazy" width="640" height="360"></sc-if><sc-if value="{{ b.noCover }}"><span aria-hidden="true">{{ b.num }}</span></sc-if></div>
+            <div class="home-blog-body"><time datetime="{{ b.date }}">{{ b.dateLabel }}</time><h3>{{ b.title }}</h3><p>{{ b.summary }}</p><span class="home-blog-read">Read note <span aria-hidden="true">↗</span></span></div>
+          </a>
+        </sc-for>
+      </div>
+      <noscript><p class="home-blog-status"><a href="blog/">Read the blog ↗</a></p></noscript>
     </div>
   </section>
 
@@ -326,10 +349,15 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440},&quot;marqueeSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.3,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;magnetOn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
 class Component extends DCLogic {
-  state = { scrollY: 0, vh: 800, mx: 0, my: 0, magnetOn: false, cards: [], revealTop: 99999, revealH: 1 };
+  state = { scrollY: 0, vh: 800, mx: 0, my: 0, magnetOn: false, cards: [], revealTop: 99999, revealH: 1, blogPosts: [], blogLoading: true, blogError: false };
 
   componentDidMount() {
     this.measure();
+    this.blogAbort = new AbortController();
+    fetch('blog/posts.json', { cache: 'no-cache', signal: this.blogAbort.signal })
+      .then(response => { if (!response.ok) throw new Error('Posts unavailable'); return response.json(); })
+      .then(posts => { if (!Array.isArray(posts)) throw new Error('Invalid post list'); this.setState({ blogPosts: posts, blogLoading: false }); this.measure(); })
+      .catch(error => { if (error.name !== 'AbortError') { this.setState({ blogLoading: false, blogError: true }); this.measure(); } });
     this.onScroll = () => {
       if (this.raf) return;
       this.raf = requestAnimationFrame(() => {
@@ -355,6 +383,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
+    this.blogAbort?.abort();
     window.removeEventListener("scroll", this.onScroll);
     window.removeEventListener("resize", this.onResize);
     window.removeEventListener("mousemove", this.onMove);
@@ -384,11 +413,13 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const reduced = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const shots = [
-      "uploads/Choose%20and%20Rise.png",
-      "uploads/silenthelp-hero.jpg",
-      "uploads/math-and-code.jpg"
-    ];
+    const blogBase = new URL('blog/', location.href);
+    const blogCards = s.blogPosts.filter(p => p && typeof p.slug === 'string' && typeof p.title === 'string').slice(0, 3).map((p, i) => {
+      const date = new Date(p.date);
+      let cover = '';
+      try { if (p.cover) cover = new URL(p.cover, blogBase).href; } catch (_) {}
+      return { title: p.title, summary: p.summary || '', date: p.date, dateLabel: Number.isNaN(date.getTime()) ? p.date : date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }), href: 'blog/' + encodeURIComponent(p.slug) + '/', cover, noCover: !cover, num: '0' + (i + 1) };
+    });
 
     // Verified skills only (résumé + certifications + built projects). Java = AP CS A, in progress.
     const skills = {
@@ -426,6 +457,34 @@ class Component extends DCLogic {
 
     const data = [
       {
+        key: "silenthelp",
+        featured: true,
+        category: "Co-founder — 2026 — Present",
+        name: "SilentHelp",
+        href: "https://silenthelp.org",
+        cta: "Visit SilentHelp",
+        overview: "A student-focused digital wellness project exploring how behavioral signals, natural language processing, and trend analysis can support early awareness and access to human support. A prototype and awareness tool — not a clinical or diagnostic system.",
+        focus: ["Behavioral signal analysis", "Natural language processing", "Trend analysis", "Machine learning", "Privacy-aware development"],
+        role: "Co-founder — AI/ML & Product Development",
+        stack: "Python · NLP · Behavioral signals · Trend gating · Safety guardrails",
+        shot: "uploads/project-silenthelp.webp",
+        shotBg: "#000000"
+      },
+      {
+        key: "may-i",
+        category: "AI agent permissions · Open-source",
+        name: "MAY-I",
+        href: "https://github.com/abhinavallani02-cyber/may-I",
+        cta: "View on GitHub",
+        overview: "An open-source permission layer for AI agents. Checks each MCP tool call against a YAML policy, then allows, blocks, or asks a human before it runs. Includes rule packs and an audit trail.",
+        focus: ["AI agent tooling", "MCP", "Policy enforcement", "Human approval", "Audit logging"],
+        role: "Creator · Developer",
+        stack: "JavaScript · Node.js · MCP · YAML · JSON-RPC · npm",
+        shot: "uploads/project-may-i.webp",
+        shotBg: "#000000"
+      },
+      {
+        key: "choose-rise",
         category: "Founder & Developer — Jan 2026 — Present",
         name: "Choose & Rise",
         href: "https://choose-and-rise.pages.dev",
@@ -433,28 +492,19 @@ class Component extends DCLogic {
         focus: ["Educational data", "Decision support", "College & career analytics", "Data-driven application", "User-focused product"],
         role: "Founder · Developer · Product",
         stack: "HTML · CSS · JavaScript · Cloudflare Pages · Google Analytics 4",
-        shot: shots[0]
+        shot: "uploads/project-choose-rise.webp",
+        shotBg: "#e6e9ed"
       },
       {
-        category: "Co-founder — 2026 — Present",
-        name: "SilentHelp",
-        href: "mailto:abhinavallani02@gmail.com?subject=SilentHelp",
-        cta: "Ask for a demo",
-        overview: "A student-focused digital wellness project exploring how behavioral signals, natural language processing, and trend analysis can support early awareness and access to human support. A prototype and awareness tool — not a clinical or diagnostic system.",
-        focus: ["Behavioral signal analysis", "Natural language processing", "Trend analysis", "Machine learning", "Privacy-aware development"],
-        role: "Co-founder — AI/ML & Product Development",
-        stack: "Python · NLP · Behavioral signals · Trend gating · Safety guardrails",
-        shot: shots[1]
-      },
-      {
+        key: "math-code",
         category: "Founder & Instructor — 2025 · Past project",
         name: "Math & Code Academy",
         overview: "A free mathematics and Python education program I ran, focused on practical problem-solving, foundational reasoning, and project-based learning. Courses covered Pre-Algebra through Algebra 2, plus Python from the basics — no cost, no prerequisites.",
         focus: ["Mathematics", "Python programming", "Curriculum development", "Student mentorship", "Analytical thinking"],
         role: "Founder · Curriculum · Instructor",
         stack: "Python · Curriculum design · Teaching",
-        shot: shots[2],
-        pos: "center"
+        shot: "uploads/project-math-code.webp",
+        shotBg: "#ffffff"
       }
     ];
 
@@ -521,6 +571,10 @@ class Component extends DCLogic {
       magT: s.magnetOn ? "transform 0.3s ease-out" : "transform 0.6s ease-in-out",
       aboutParas,
       projects,
+      blogCards,
+      blogLoading: s.blogLoading,
+      blogError: s.blogError,
+      blogEmpty: !s.blogLoading && !s.blogError && blogCards.length === 0,
       facts: [
         { k: "School", v: "Metea Valley HS — Aurora, IL" },
         { k: "Class of", v: "2028" },
@@ -538,7 +592,7 @@ class Component extends DCLogic {
       experience: [
         { num: "01", role: "High School Researcher — Pulse Research Program", period: "2026 — Present", text: "Exploring AI/ML through mentor-guided research, technical experiments, model evaluation, documentation, and presentations." },
         { num: "02", role: "ELL Math & Science Tutor — Metea Valley HS", period: "2025 — Present", text: "Providing mathematics and science tutoring to English Language Learner students, focusing on concept clarification, problem-solving, and accessible explanations. ELL Tutoring Certification earned." },
-        { num: "03", role: "Community Volunteer", period: "2025 — Present", text: "School and community service initiatives, 8+ hours completed and ongoing." }
+        { num: "03", role: "Community Volunteer", period: "2025 — Present", text: "School and community service initiatives, 50+ hours completed and ongoing." }
       ],
       certs: [
         { name: "Reinforcement Learning — Grade A" },
