@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — Abhinav Allani</title>
+<meta name="description" content="Notes on data science, finance, business analytics and applied AI by Abhinav Allani.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<nav class="nav" aria-label="Primary"><a href="../">Home</a><a href="../#contact">Contact Me</a></nav>
+<header class="blog-head">
+  <h1>Blog</h1>
+  <p>Notes on data science, finance, business analytics and applied AI.</p>
+</header>
+<main id="posts" class="post-list" aria-live="polite"></main>
+<script>
+(async () => {
+  const el = document.getElementById("posts");
+  let posts = [];
+  try { posts = await (await fetch("posts.json", { cache: "no-cache" })).json(); } catch (e) {}
+  if (!posts.length) {
+    el.className = "empty";
+    el.textContent = "First posts are on the way.";
+    return;
+  }
+  for (const p of posts) {
+    const a = document.createElement("a");
+    a.className = "post-card";
+    a.href = encodeURIComponent(p.slug) + "/";
+    if (p.cover) {
+      const img = document.createElement("img");
+      img.src = p.cover; img.alt = ""; img.loading = "lazy";
+      a.appendChild(img);
+    }
+    const box = document.createElement("div");
+    const t = document.createElement("time");
+    t.dateTime = p.date;
+    t.textContent = new Date(p.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+    const h = document.createElement("h2"); h.textContent = p.title;
+    const s = document.createElement("p"); s.textContent = p.summary || "";
+    box.append(t, h, s); a.appendChild(box); el.appendChild(a);
+  }
+})();
+</script>
+</body>
+</html>
