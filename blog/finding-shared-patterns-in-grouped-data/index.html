@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding Shared Patterns in Grouped Data — Abhinav Allani</title>
+<meta name="description" content="Researchers show how to spot common trends across groups while still allowing each group to differ.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Finding Shared Patterns in Grouped Data">
+<meta property="og:description" content="Researchers show how to spot common trends across groups while still allowing each group to differ.">
+<meta property="og:image" content="cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+<nav class="nav"><a href="../../">Home</a><a href="../">Blog</a></nav>
+<article class="post">
+  <p class="meta">December 19, 2026</p>
+  <h1>Finding Shared Patterns in Grouped Data</h1>
+  <p class="lede">Researchers show how to spot common trends across groups while still allowing each group to differ.</p>
+  <img class="cover" src="cover.png" alt="">
+  <div class="prose">
+<h2>Finding shared patterns in grouped data</h2>
+<p>Imagine tracking monthly electricity use for hundreds of apartment buildings. Each building has its own habits, but buildings on the same block often behave similarly. A new research paper looks at how to separate those shared patterns from what makes each building different.</p>
+<p>The setting is panel data, which means the same units are measured over time. Researchers often cluster units into groups that share a baseline pattern. The problem is that clustering alone leaves out the individual quirks that make one building use more power than its neighbor.</p>
+<p>This paper builds on clustering by adding a second step. After K-means finds common baseline patterns, each unit's individual pattern is approximated by projecting it onto the space between those baselines. Think of it like mixing primary colors: you start with a few standard shades, then blend them to match each specific case.</p>
+<p>The result is an estimator that can beat simple per-unit calculation for units whose patterns fall between the shared baselines. The trade-off is that it can carry slightly larger bias while reducing overall error.</p>
+<h2>What is new</h2>
+<p>Most approaches either pool everything together or treat every unit completely separately. This work sits in between. It uses shared baselines as anchors, then lets individual units deviate in a controlled way. The researchers show mathematically when this works and back it with simulations.</p>
+<h2>One honest limit</h2>
+<p>The improvement depends on the baselines being estimated well enough first. If the initial clustering is off, the blended estimates inherit that error. Also, the paper is a preprint, so the findings are a claim rather than a settled result.</p>
+<h2>What I'm taking away</h2>
+<p>Shared structure and individual difference do not have to be opposites. You can borrow strength from the group while still respecting what makes each case unique, as long as you are honest about where the group estimate might be wrong.</p>
+
+  </div>
+  <p class="back"><a href="../">← All posts</a></p>
+</article>
+</body>
+</html>
