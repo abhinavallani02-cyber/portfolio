@@ -1199,7 +1199,7 @@ const VIEWS = { gallery: { el: $('#v-gallery'), make: Gallery }, projects: { el:
 let current = null, token = 0;
 function updateTabs(name) { $$('.tab').forEach(t => { const on = t.dataset.view === name; t.classList.toggle('on', on); if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); }); }
 async function route() {
-  let name = location.hash.slice(1) || 'gallery'; if (name === 'content') return; if (!VIEWS[name]) name = 'gallery';
+  let name = location.hash.slice(1) || 'gallery'; if (name === 'content') { showDock(); return; } if (!VIEWS[name]) name = 'gallery';
   if (name === current) return; const my = ++token; const prev = current; current = name; updateTabs(name); setMenu(false); closeLightbox();
   if (prev) { const v = VIEWS[prev]; await gsap.to(v.el, { opacity: 0, duration: .35, ease: 'power2.in', overwrite: true }); v.inst.stop(); v.el.style.visibility = 'hidden'; }
   if (my !== token) return;
