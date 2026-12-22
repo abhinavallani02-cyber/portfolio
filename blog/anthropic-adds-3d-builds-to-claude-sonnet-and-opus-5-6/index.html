@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic adds 3D Builds to Claude Sonnet and Opus 5.6 — Abhinav Allani</title>
+<meta name="description" content="Anthropic released updated Sonnet and Opus models with a new 3D artifact type for generating editable, exportable models.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Anthropic adds 3D Builds to Claude Sonnet and Opus 5.6">
+<meta property="og:description" content="Anthropic released updated Sonnet and Opus models with a new 3D artifact type for generating editable, exportable models.">
+<meta property="og:image" content="cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+<nav class="nav"><a href="../../">Home</a><a href="../">Blog</a></nav>
+<article class="post">
+  <p class="meta">December 22, 2026</p>
+  <h1>Anthropic adds 3D Builds to Claude Sonnet and Opus 5.6</h1>
+  <p class="lede">Anthropic released updated Sonnet and Opus models with a new 3D artifact type for generating editable, exportable models.</p>
+  <img class="cover" src="cover.png" alt="">
+  <div class="prose">
+<p>Anthropic updated its Claude lineup on Monday with Sonnet 5.6 and Opus 5.6. The release arrives roughly three months after the 5.5 versions launched in September. The headline addition is a new artifact type called <strong>3D Builds</strong> that lets the model generate 3D models you can edit, share, or export to a standalone CAD program.</p>
+<p><a href="https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/">Source: TechCrunch</a></p>
+<h2>What 3D Builds actually does</h2>
+<p>The artifact system already handles spreadsheets and slide decks. 3D Builds extends that pattern to physical objects. Instead of returning raw STL files or code snippets, the model produces a structured 3D model artifact. According to Anthropic, this establishes a formal framework for requests that previously caused problems — geometry constraints, printability, mechanical logic.</p>
+<p>The launch example Anthropic gave: <em>"Use 3D Builds to make a winged unicorn that walks and flaps its wings when I push it. Show off the gears, skip the motors, and make sure I can print it on a home 3D printer."</em></p>
+<p>Early testers at Unity Technologies used a pre-release Opus 5.6 to build a real-time model of their Montreal office. Anthropic says the model cross-referenced multiple data sources and iterated until the geometry matched the goal, designing optimized code systems robust enough to carry that complexity.</p>
+<h2>Benchmarks and safeguards</h2>
+<p>Anthropic reports significantly higher scores on coding and legal-reasoning benchmarks versus the 5.5 generation, though specific numbers were not disclosed in the announcement. Pricing stays identical to the 5.5 models. Enhanced safeguards cover cybersecurity, biology, cryptography research, and LLM pre-training tasks.</p>
+<h2>Why this matters for learners</h2>
+<p>3D modeling has traditionally required learning CAD software, slicers, and mesh repair tools. A conversational interface that handles geometry constraints ("printable on a home printer") and mechanical logic ("gears, no motors") lowers the floor dramatically. For someone building a portfolio, it means physical prototypes become as fast to iterate as code.</p>
+<pre><code># Conceptual: prompting a 3D Build via API (hypothetical structure)
+prompt = """
+Create a parametric phone stand:
+- Fits iPhone 16 Pro Max with case
+- 15° viewing angle, portrait &amp; landscape
+- Printable in PLA on 0.4 mm nozzle, no supports
+- Include living hinge for flat storage
+"""
+# response would be a 3D Build artifact, not raw text
+</code></pre>
+<h2>What I'm taking away</h2>
+<p>The artifact pattern (spreadsheets → slides → 3D) suggests AI is moving from <em>generating files</em> to <em>hosting editable workspaces</em>. For data science students, the parallel is clear: notebooks became the workspace for analysis; 3D Builds could become the workspace for physical design.</p>
+
+  </div>
+  <p class="back"><a href="../">← All posts</a></p>
+</article>
+</body>
+</html>

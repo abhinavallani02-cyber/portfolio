@@ -1,5 +1,13 @@
 [
   {
+    "id": "49ec5414da5adce7",
+    "slug": "anthropic-adds-3d-builds-to-claude-sonnet-and-opus-5-6",
+    "title": "Anthropic adds 3D Builds to Claude Sonnet and Opus 5.6",
+    "summary": "Anthropic released updated Sonnet and Opus models with a new 3D artifact type for generating editable, exportable models.",
+    "date": "2026-12-22T02:17:01.938Z",
+    "cover": "anthropic-adds-3d-builds-to-claude-sonnet-and-opus-5-6/cover.png"
+  },
+  {
     "id": "c8ddd315b7bd3b36",
     "slug": "finding-shared-patterns-in-grouped-data",
     "title": "Finding Shared Patterns in Grouped Data",
