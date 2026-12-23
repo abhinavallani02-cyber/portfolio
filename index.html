@@ -268,7 +268,7 @@
       <div class="home-blog-grid">
         <sc-for list="{{ blogCards }}" as="b" hint-placeholder-count="0">
           <a class="home-blog-card" href="{{ b.href }}">
-            <div class="home-blog-art"><sc-if value="{{ b.cover }}"><img src="{{ b.cover }}" alt="" loading="lazy" width="640" height="360"></sc-if><sc-if value="{{ b.noCover }}"><span aria-hidden="true">{{ b.num }}</span></sc-if></div>
+            <div class="home-blog-art"><sc-if value="{{ b.cover }}"><img src="{{ b.cover }}" alt="" loading="lazy" width="640" height="640"></sc-if><sc-if value="{{ b.noCover }}"><span aria-hidden="true">{{ b.num }}</span></sc-if></div>
             <div class="home-blog-body"><time datetime="{{ b.date }}">{{ b.dateLabel }}</time><h3>{{ b.title }}</h3><p>{{ b.summary }}</p><span class="home-blog-read">Read note <span aria-hidden="true">↗</span></span></div>
           </a>
         </sc-for>
