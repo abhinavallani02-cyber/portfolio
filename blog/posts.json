@@ -1,5 +1,13 @@
 [
   {
+    "id": "bf891f3a3a05f1a6",
+    "slug": "openai-s-gpt-6-2-cyber-analyzes-router-firmware",
+    "title": "OpenAI's GPT-6.2 Cyber analyzes router firmware",
+    "summary": "OpenAI announced GPT-6.2 Cyber, a model that finds vulnerabilities in compiled software and firmware without human help.",
+    "date": "2026-12-24T09:19:24.554Z",
+    "cover": "openai-s-gpt-6-2-cyber-analyzes-router-firmware/cover.png"
+  },
+  {
     "id": "49ec5414da5adce7",
     "slug": "anthropic-adds-3d-builds-to-claude-sonnet-and-opus-5-6",
     "title": "Anthropic adds 3D Builds to Claude Sonnet and Opus 5.6",

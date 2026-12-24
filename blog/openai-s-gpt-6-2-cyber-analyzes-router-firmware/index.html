@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI's GPT-6.2 Cyber analyzes router firmware — Abhinav Allani</title>
+<meta name="description" content="OpenAI announced GPT-6.2 Cyber, a model that finds vulnerabilities in compiled software and firmware without human help.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenAI's GPT-6.2 Cyber analyzes router firmware">
+<meta property="og:description" content="OpenAI announced GPT-6.2 Cyber, a model that finds vulnerabilities in compiled software and firmware without human help.">
+<meta property="og:image" content="cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+<nav class="nav"><a href="../../">Home</a><a href="../">Blog</a></nav>
+<article class="post">
+  <p class="meta">December 24, 2026</p>
+  <h1>OpenAI's GPT-6.2 Cyber analyzes router firmware</h1>
+  <p class="lede">OpenAI announced GPT-6.2 Cyber, a model that finds vulnerabilities in compiled software and firmware without human help.</p>
+  <img class="cover" src="cover.png" alt="">
+  <div class="prose">
+<h2>What GPT-6.2 Cyber is</h2>
+<p>OpenAI announced GPT-6.2 Cyber, a specialized model designed to find and fix vulnerabilities in compiled software and device firmware largely on its own. OpenAI calls it its strongest model for finding exploits, patching associated bugs, and redteaming the robustness of its own patches. (<a href="https://the-decoder.com/vibe-hacking-let-gpt-6-2-cyber-crack-a-routers-firmware-with-almost-no-human-help/">SOURCE</a>)</p>
+<h2>The one capability that stands out</h2>
+<p>Most security work starts with source code. Attackers do not have that luxury. They examine compiled files after a vendor ships an update. GPT-6.2 Cyber can analyze compiled programs, known as binaries, along with third-party libraries and proprietary firmware before they ship. Even when firmware is closely tied to the hardware, the model can work from raw data or disassembled machine code alone.</p>
+<p>In one case, GPT-6.2 Cyber examined the firmware of a proprietary network security appliance and chained together six vulnerabilities spanning the operating system kernel and user space. A remote attacker could have gained full control of the system without login credentials. OpenAI says it privately reported the findings to the manufacturer as part of a coordinated disclosure process.</p>
+<h2>What OpenAI reported</h2>
+<p>OpenAI reported benchmark results for ExploitBench Plus. GPT-6.2 Cyber succeeded 82.7 percent of the time, compared with 63.5 percent for Gemini Titanium and 36.5 percent for Mythos 5.2. On ExploitGym, with common security protections enabled, its success rate fell by just 2.9 percentage points at its highest reasoning setting, from 78.3 to 75.4 percent. Its predecessor, GPT-6 Cyber, saw a 13.7-point drop under the same conditions.</p>
+<p>OpenAI says Gemini Titanium used more than five times as many output tokens as GPT-6.2 Cyber.</p>
+<p>OpenAI calls GPT-6.2 Cyber its strongest model for finding exploits, patching associated bugs, and redteaming the robustness of its own patches.</p>
+<h2>What I'm taking away</h2>
+<p>I noticed OpenAI limited the initial rollout and added cryptography safeguards. GPT-6.2 Cyber is available to select customers in the Red tier of OpenAI's Daybreak program, including through Amazon Bedrock. All Daybreak Red customers also get a version of GPT-6.3 Astra that refuses fewer requests, though the model still faces restrictions on certain offensive security tasks.</p>
+
+<img class="cover" src="img-2.png" alt="ExploitBench Plus success rates">
+<img class="cover" src="img-3.png" alt="Key facts: GPT-6.2 Cyber finds firmware vulnerabilities; 82.7 percent success on ExploitBench Plus; Success rate drops 2.9 points on ExploitGym">
+  </div>
+  <p class="back"><a href="../">← All posts</a></p>
+</article>
+</body>
+</html>
