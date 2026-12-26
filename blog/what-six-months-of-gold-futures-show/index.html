@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Six Months of Gold Futures Show — Abhinav Allani</title>
+<meta name="description" content="Gold futures fell about 10 percent between June and December 2026, with a peak in late August and a low in late November.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Six Months of Gold Futures Show">
+<meta property="og:description" content="Gold futures fell about 10 percent between June and December 2026, with a peak in late August and a low in late November.">
+<meta property="og:image" content="cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+<nav class="nav"><a href="../../">Home</a><a href="../">Blog</a></nav>
+<article class="post">
+  <p class="meta">December 26, 2026</p>
+  <h1>What Six Months of Gold Futures Show</h1>
+  <p class="lede">Gold futures fell about 10 percent between June and December 2026, with a peak in late August and a low in late November.</p>
+  <img class="cover" src="cover.png" alt="">
+  <div class="prose">
+<h2>The numbers I looked at</h2>
+<p>I used daily closing prices for gold futures from Yahoo Finance, covering June 25 to December 24, 2026. The period started at 4047.60 and ended at 3646.70, a drop of 9.9 percent.</p>
+<p>The rough monthly snapshots show the movement:</p>
+<ul>
+<li>June 25: 4047.60</li>
+<li>July 27: 4077.00</li>
+<li>August 25: 4694.50</li>
+<li>September 24: 4298.00</li>
+<li>October 23: 4007.90</li>
+<li>November 23: 3651.40</li>
+<li>December 23: 3618.60</li>
+<li>December 24: 3646.70</li>
+</ul>
+<p>The highest close was 4697.80 on August 24. The lowest close was 3515.40 on November 20.</p>
+<h2>What stands out</h2>
+<p>The price did not move in a straight line. It rose from June to late August, then fell through November, with a small uptick at the very end of December. That is a wide range for six months.</p>
+<p>I also notice that the monthly snapshots are not evenly spaced. They are close to month-end dates, but not exact. That matters because a single snapshot can miss a spike or dip that happened between those dates.</p>
+<h2>What I would ask next</h2>
+<p>If I were treating this like a real analysis, I would start with three questions.</p>
+<p>First, what is the trend? The end point is lower than the start point, but the middle was much higher. A simple start-to-end percentage hides the rise and fall inside the period. I would want to see the full daily line, not just the monthly samples, to know when the direction actually changed.</p>
+<p>Second, how volatile was it? The high-low range tells me the price moved a lot, but it does not tell me how often it jumped day to day. I would look at daily changes and rolling averages to see whether the swings were steady or clustered in a few weeks.</p>
+<p>Third, what could explain the movement? I do not have that data here, so I would not guess. A data analyst would look at inflation reports, currency moves, central bank activity, and demand from jewelers or investors. None of those are in this dataset, so any story I told about cause would be invented.</p>
+<h2>The limits of one chart</h2>
+<p>This dataset shows price only. It does not show volume, open interest, or what happened in other markets. It also does not show trading days versus weekends or holidays, which can make a monthly snapshot look smoother than reality.</p>
+<p>A single chart can show what happened, but not why. It can show a peak in August and a trough in November, but it cannot tell me whether those points were driven by the same force or by unrelated events. Without more context, I am describing movement, not explaining it.</p>
+<p>I also have to be careful not to read too much into the end-of-period bounce from 3618.60 to 3646.70. Two days is not a trend.</p>
+<h2>Code I might use</h2>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("gold_futures_daily.csv", parse_dates=["Date"])
+df = df.sort_values("Date")
+df["Daily Change %"] = df["Close"].pct_change() * 100
+df["Rolling Mean 20"] = df["Close"].rolling(window=20).mean()
+
+print(df[["Date", "Close", "Daily Change %", "Rolling Mean 20"]].tail())
+</code></pre>
+<p>It only describes what is already in the file.</p>
+<h2>What I'm taking away</h2>
+<p>Price history shows movement, not cause. A start-to-end percentage hides the peaks and valleys inside. Before I explain a chart, I need to know what else was moving at the same time.</p>
+
+<img class="cover" src="img-2.png" alt="Six Months of Gold Futures June to December 2026">
+  </div>
+  <p class="back"><a href="../">← All posts</a></p>
+</article>
+</body>
+</html>
